@@ -62,29 +62,38 @@
 
   <main class="collection" id="swappable-content">
     <div class="collection-heading">
-      <h1>Green <span>Loadout</span></h1>
-      <div class="teams" role="group" aria-label="Filter by side">
-        <button data-team="all" aria-pressed="true">All</button>
-        <button data-team="ct" aria-pressed="false">CT</button>
-        <button data-team="t" aria-pressed="false">T</button>
+      <h1>Green Loadout</h1>
+      <div class="craft-step" role="group" aria-label="Browse crafts">
+        <button aria-label="Previous craft" data-step="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <span class="position"></span>
+        <button aria-label="Next craft" data-step="1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
       </div>
     </div>
 
     <section class="craft" aria-label="Featured craft">
       <div class="craft-art">
+        <div class="craft-tools">
+          <div class="sides" role="group" aria-label="Render side">
+            <button data-side="front" aria-pressed="true">Front</button>
+            <button data-side="back" aria-pressed="false">Back</button>
+          </div>
+          <a class="full-render" target="_blank" rel="noopener" aria-label="Open full-size render" title="Full render">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
+          </a>
+        </div>
         <a class="craft-image" target="_blank" rel="noopener" aria-label="Open full-size render of both sides">
           <img alt="" width="1600" height="1344" fetchpriority="high">
         </a>
-        <div class="craft-tools">
-          <button class="flip" aria-pressed="false">View back</button>
-          <a class="full-render" target="_blank" rel="noopener">Full render ↗</a>
-        </div>
+        <a class="render-credit" href="https://steaminventory.gg/tools/screenshot" target="_blank" rel="noopener noreferrer">SteamInventory.gg ↗</a>
       </div>
       <div class="craft-info">
-        <div aria-live="polite" aria-atomic="true">
-          <p class="craft-type"></p>
+        <div class="craft-caption" aria-live="polite" aria-atomic="true">
+          <div class="craft-meta"><p class="craft-type"></p><p class="craft-wear"></p></div>
           <h2 class="craft-name"></h2>
-          <p class="craft-wear"></p>
         </div>
         <dl class="craft-values">
           <div><dt>Float</dt><dd class="craft-float"></dd></div>
@@ -93,23 +102,23 @@
         <ul class="craft-details"></ul>
         <div class="craft-actions">
           <a class="inspect">Inspect in CS2 ↗</a>
-          <a class="inventory" target="_blank" rel="noopener noreferrer">Steam ↗</a>
+          <a class="inventory" target="_blank" rel="noopener noreferrer">Inventory ↗</a>
         </div>
       </div>
     </section>
     <div class="craft-index">
-      <strong>My showcase</strong>
-      <div class="craft-step">
-        <button aria-label="Previous craft" data-step="-1">←</button>
-        <span class="position"></span>
-        <button aria-label="Next craft" data-step="1">→</button>
+      <div class="teams" role="group" aria-label="Filter by side">
+        <button data-team="all" aria-pressed="true">All</button>
+        <button data-team="ct" aria-pressed="false">CT</button>
+        <button data-team="t" aria-pressed="false">T</button>
       </div>
+      <button class="expand-grid" aria-expanded="false" aria-controls="crafts">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+        <span>Show all</span>
+      </button>
     </div>
-    <div class="craft-strip" role="group" aria-label="Select a craft"></div>
-    <div class="craft-source">
-      <span class="sync-status"></span>
-      <a href="https://steaminventory.gg/tools/screenshot" target="_blank" rel="noopener noreferrer">Renders by SteamInventory.gg ↗</a>
-    </div>
+    <div class="craft-strip" id="crafts" role="group" aria-label="Select a craft"></div>
+    <p class="sync-status"></p>
     <section class="story" aria-label="My Counter-Strike timeline">
       <div class="years" role="group" aria-label="Choose a chapter">
         <button aria-pressed="false">2014</button>
@@ -132,7 +141,7 @@
         </article>
         <article hidden>
           <h2 data-hours>Playing CS since 2014</h2>
-          <p>These are my picks from <a href="https://steamcommunity.com/id/nIcOv99/" target="_blank" rel="noopener noreferrer">my Steam showcase</a>. The hours on v99 only cover this account.</p>
+          <p>These are my picks from <a href="https://steamcommunity.com/id/nIcOv99/inventory/" target="_blank" rel="noopener noreferrer">my Steam inventory</a>. The hours on v99 only cover this account.</p>
         </article>
       </div>
     </section>

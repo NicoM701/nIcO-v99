@@ -23,7 +23,8 @@ export function initLoadout(root) {
   const strip = find('.craft-strip');
   const picture = find('.craft-image');
   const image = picture.querySelector('img');
-  const flip = find('.flip');
+  const sides = root.querySelectorAll('[data-side]');
+  const expand = find('.expand-grid');
   const teams = root.querySelectorAll('[data-team]');
   const years = root.querySelectorAll('.years button');
   const chapters = root.querySelectorAll('.chapters article');
@@ -40,15 +41,24 @@ export function initLoadout(root) {
       : 'Saved craft · 11 Dec 2026';
   }
 
-  function showSide(back) {
-    picture.classList.toggle('back', back);
-    flip.setAttribute('aria-pressed', String(back));
-    flip.textContent = back ? 'View front' : 'View back';
+  function showSide(side) {
+    picture.classList.toggle('back', side === 'back');
+    sides.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.side === side)));
+  }
+
+  function revealSelection() {
+    if (strip.classList.contains('expanded')) return;
+    const button = strip.querySelector('[aria-pressed=true]');
+    const { left, right } = button.getBoundingClientRect();
+    const bounds = strip.getBoundingClientRect();
+    // Scroll only the strip. scrollIntoView would also move the page under the pointer.
+    if (left < bounds.left || right > bounds.right) {
+      strip.scrollLeft += (left + right - bounds.left - bounds.right) / 2;
+    }
   }
 
   function show(item) {
     active = item;
-    showSide(false);
     const path = '/assets/loadout/' + item.slug + '.jpg';
     image.src = picture.href = find('.full-render').href = path;
     image.alt = item.type + ' | ' + item.finish;
@@ -59,18 +69,28 @@ export function initLoadout(root) {
     find('.craft-pattern').textContent = item.pattern;
     find('.inspect').href = 'steam://run/730//+csgo_econ_action_preview%20' + item.certificate;
     find('.inventory').href = 'https://steamcommunity.com/profiles/76561199070271898/inventory/#730_2_' + item.id;
-    find('.position').textContent = (selection.indexOf(item) + 1) + ' / ' + selection.length;
+    const current = document.createElement('b');
+    current.textContent = String(selection.indexOf(item) + 1).padStart(2, '0');
+    find('.position').replaceChildren(current, ' / ' + selection.length);
     find('.craft-details').replaceChildren(...item.details.map(({ label, count, icon }) => {
       const row = document.createElement('li');
       const badge = document.createElement('img');
       badge.src = '/assets/loadout/' + icon;
       badge.alt = '';
-      row.append(badge, (count > 1 ? count + ' × ' : '') + label);
+      row.append(badge);
+      if (count > 1) {
+        const quantity = document.createElement('span');
+        quantity.className = 'quantity';
+        quantity.textContent = count + '×';
+        row.append(quantity);
+      }
+      row.append(label);
       return row;
     }));
     for (const button of strip.children) {
       button.setAttribute('aria-pressed', String(button.dataset.slug === item.slug));
     }
+    revealSelection();
     showStatus();
   }
 
@@ -80,12 +100,24 @@ export function initLoadout(root) {
     strip.replaceChildren(...selection.map(item => {
       const button = document.createElement('button');
       button.dataset.slug = item.slug;
-      button.setAttribute('aria-label', item.type + ' | ' + item.finish);
+      button.title = item.type + ' | ' + item.finish;
+      button.setAttribute('aria-label', button.title);
       const thumb = document.createElement('img');
       thumb.alt = '';
+      thumb.loading = 'lazy';
+      thumb.decoding = 'async';
       thumb.src = '/assets/loadout/' + item.slug + '.jpg';
-      button.append(thumb);
-      button.addEventListener('click', () => show(item));
+      const name = document.createElement('span');
+      const type = document.createElement('small');
+      type.textContent = item.type;
+      name.append(type, item.finish);
+      button.append(thumb, name);
+      button.addEventListener('click', () => {
+        show(item);
+        if (find('.collection-heading').getBoundingClientRect().top < 54) {
+          root.scrollIntoView({ block: 'start' });
+        }
+      });
       return button;
     }));
     show(selection.includes(active) ? active : selection[0]);
@@ -99,12 +131,21 @@ export function initLoadout(root) {
   root.querySelectorAll('[data-step]').forEach(button => {
     button.addEventListener('click', () => step(Number(button.dataset.step)));
   });
-  flip.addEventListener('click', () => showSide(!picture.classList.contains('back')));
+  sides.forEach(button => button.addEventListener('click', () => showSide(button.dataset.side)));
+  expand.addEventListener('click', () => {
+    const expanded = strip.classList.toggle('expanded');
+    expand.setAttribute('aria-expanded', String(expanded));
+    expand.querySelector('span').textContent = expanded ? 'Show less' : 'Show all';
+    revealSelection();
+  });
   root.addEventListener('keydown', event => {
     if (event.altKey || event.metaKey || event.ctrlKey || event.target.closest('.story, .teams')) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
       step(event.key === 'ArrowLeft' ? -1 : 1);
-      if (strip.contains(event.target)) strip.querySelector('[aria-pressed="true"]').focus();
+      if (strip.contains(event.target)) {
+        strip.querySelector('[aria-pressed="true"]').focus({ preventScroll: !strip.classList.contains('expanded') });
+      }
     }
   });
 

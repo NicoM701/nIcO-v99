@@ -443,8 +443,20 @@ video {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  padding-top: 12px;
+  gap: 20px;
+}
+
+/* Keep the profile and setup columns aligned when both fit side by side. */
+@media (min-width: 1000px) {
+  .main-container { padding-top: clamp(76px, 10vh, 108px); }
+  .hero-layout { align-items: stretch; min-height: 0; padding-top: 0; }
+  .hero-right > .right-block:last-child { flex: 1 0 auto; }
+  .hero-left { position: static; gap: 20px; }
+  .hero-left .tilt-container { flex: 1 0 390px; height: auto; }
+  .hero-left > .hero-affiliates { position: relative; min-height: 0; padding: 0; }
+  .hero-left .hero-affiliates__viewport { padding: 0; }
+  .hero-left .hero-affiliates__pagination { position: absolute; inset: auto 0 -16px; }
+  .hero-left .hero-affiliate-card:hover { transform: none; }
 }
 
 /* ---------- 3D CARD ---------- */
@@ -1543,7 +1555,26 @@ video {
 }
 
 /* ---------- RESPONSIVE ---------- */
-@media (max-width: 1080px) {
+@media (min-width: 861px) and (max-width: 1139px) {
+  .main-container { padding-inline: 20px; }
+  .hero-layout { gap: 24px; }
+  .hero-left { width: 31%; }
+  .hero-left .tilt-container, .hero-left > .hero-affiliates { width: 100%; }
+  .hero-layout .right-block { padding-inline: 16px; }
+  .social-links-row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+  .social-btn img { width: 48px; height: 48px; pointer-events: none; }
+  .hw-label, .hw-value { font-size: .73rem; }
+  .hw-label { margin-right: 8px; }
+}
+
+@media (min-width: 1000px) and (max-height: 840px) {
+  .hero-layout .right-block { padding-block: 14px; }
+  .hero-layout .right-title { margin-bottom: 10px; padding-bottom: 8px; }
+  .hero-layout .hw-row { padding-block: 4px; }
+  .hero-layout .hero-right, .hero-layout .hero-left { gap: 16px; }
+}
+
+@media (max-width: 999px) {
   .hw-grid {
     grid-template-columns: 1fr;
   }

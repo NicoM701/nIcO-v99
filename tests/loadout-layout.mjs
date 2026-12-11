@@ -1,0 +1,77 @@
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+import { crafts } from '../js/crafts.js';
+
+const browser = await chromium.launch();
+const origin = 'https://profile.test';
+const failures = [];
+
+async function check(width, height, touch = false) {
+  const page = await browser.newPage({
+    viewport: { width, height }, hasTouch: touch, isMobile: touch, reducedMotion: 'reduce',
+  });
+  page.on('pageerror', error => failures.push(error.message));
+  page.setDefaultTimeout(5000);
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== origin || url.pathname.endsWith('.mp4')) return route.abort();
+    if (url.pathname === '/api/steam') return route.fulfill({ json: { hours: 3682, items: null } });
+    if (url.pathname === '/api/visitors') return route.fulfill({ json: { total: 260, live: 3 } });
+    const path = url.pathname.includes('.') ? url.pathname : (url.pathname === '/' ? '/index' : url.pathname) + '.html';
+    return route.fulfill({ path: fileURLToPath(new URL('..' + path, import.meta.url)) });
+  });
+
+  await page.goto(origin + '/loadout');
+  const next = page.locator('[data-step="1"]');
+  const strip = page.locator('.craft-strip');
+  await strip.locator('button').first().waitFor();
+  // Simulate a wide font and a full set of attachments, including while media loads.
+  await page.addStyleTag({ content: '.craft-name { font-family: Verdana, sans-serif; }' });
+  const first = await next.boundingBox();
+  const x = first.x + first.width / 2;
+  const y = first.y + first.height / 2;
+  const stage = await page.locator('.craft').boundingBox();
+  for (let i = 1; i <= crafts.length * 2; i++) {
+    // A locator click would track a drifting control and miss the original regression.
+    if (touch) await page.touchscreen.tap(x, y);
+    else await page.mouse.click(x, y);
+    const active = await strip.locator('[aria-pressed=true]').getAttribute('data-slug');
+    assert.equal(active, crafts[i % crafts.length].slug, 'Missed click at ' + width + 'px');
+    assert.deepEqual(await next.boundingBox(), first, 'Next button moved at ' + width + 'px');
+    assert.deepEqual(await page.locator('.craft').boundingBox(), stage, 'Viewer moved for ' + active + ' at ' + width + 'px');
+  }
+  await page.locator('[data-side=back]').click();
+  assert.ok(await page.locator('.craft-image.back').isVisible());
+  await page.locator('.expand-grid').click();
+  assert.equal(await strip.locator('button').count(), crafts.length);
+  for (const team of ['ct', 't', 'all']) {
+    await page.locator('[data-team=' + team + ']').click();
+    const expected = crafts.filter(c => team === 'all' || c.team === team || c.team === 'both');
+    assert.equal(await strip.locator('button').count(), expected.length);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+  }
+  await page.goto(origin + '/');
+  await page.locator('.stat-item').first().waitFor();
+  assert.equal(await page.locator('.loadout-link').count(), 0);
+  if (width >= 1000) {
+    await page.locator('.hero-affiliate-card').first().waitFor();
+    const left = await page.locator('.hero-left').boundingBox();
+    const right = await page.locator('.hero-right').boundingBox();
+    assert.equal(left.y, right.y);
+    assert.equal(left.height, right.height);
+    assert.ok(right.y + right.height <= height, 'Settings below fold at ' + width + 'px');
+  }
+  await page.close();
+  console.log('Passed at ' + width + ' × ' + height);
+}
+
+try {
+  await check(1920, 891);
+  await check(1366, 768);
+  await check(1024, 768);
+  await check(390, 844, true);
+  assert.deepEqual(failures, []);
+} finally {
+  await browser.close();
+}

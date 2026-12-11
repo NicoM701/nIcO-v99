@@ -6,12 +6,14 @@
   "type": "module",
   "scripts": {
     "dev": "echo 'Static site with Vercel serverless functions — use vercel dev'",
-    "test": "node --test"
+    "test": "node --test",
+    "test:layout": "node tests/loadout-layout.mjs"
   },
   "dependencies": {
     "@upstash/redis": "^1.34.3"
   },
   "devDependencies": {
-    "fengari": "^0.1.5"
+    "fengari": "^0.1.5",
+    "playwright": "^1.66.0"
   }
 }

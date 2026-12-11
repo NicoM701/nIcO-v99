@@ -5,34 +5,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-.loadout-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 22px;
-  color: var(--text-primary);
-  background: linear-gradient(110deg, #211033, #101c20);
-  border: 1px solid var(--border-card);
-  border-radius: 14px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.loadout-link span:last-child {
-  font-size: .83rem;
-  font-weight: 500;
-  color: #92efbd;
-}
-
-.loadout-link:hover { border-color: var(--purple-400); }
-
 .collection {
-  --mint: #92efbd;
   position: relative;
   z-index: 2;
   max-width: 1200px;
-  padding: 96px 32px 0;
   margin: auto;
+  padding: clamp(80px, 10vh, 108px) 32px 0;
+  scroll-margin-top: 0;
 }
 
 .collection button, .collection a {
@@ -40,6 +19,7 @@
   color: inherit;
   cursor: pointer;
   text-decoration: none;
+  touch-action: manipulation;
 }
 
 .collection button {
@@ -47,148 +27,198 @@
   border: 0;
 }
 
+.collection svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
 .collection :focus-visible {
   outline: 2px solid var(--purple-200);
   outline-offset: 3px;
 }
 
-.collection-heading, .teams, .craft-index, .craft-step, .craft-tools,
-.craft-source, .years, .craft-values, .craft-actions, .craft-details li {
+.collection-heading, .craft-index, .craft-meta, .craft-tools, .years,
+.craft-step, .craft-values, .craft-actions, .craft-details li, .teams, .sides {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.collection-heading, .craft-index, .craft-source, .years {
+.collection-heading, .craft-index, .craft-meta, .craft-tools, .years {
   justify-content: space-between;
 }
 
-.collection-heading { margin-bottom: 20px; }
+.collection-heading { margin-bottom: 18px; }
 
 .collection h1 {
-  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
   line-height: 1.15;
-  letter-spacing: -.055em;
-  color: var(--mint);
+  letter-spacing: -.04em;
+  background: linear-gradient(120deg, var(--purple-100), var(--purple-300));
+  background-clip: text;
+  color: transparent;
 }
 
-.collection h1 span { color: var(--purple-100); }
+/* The controls sit above the viewer so its contents cannot move the buttons. */
+.craft-step {
+  flex: none;
+  gap: 6px;
+  user-select: none;
+}
 
-.teams {
-  gap: 3px;
-  padding: 3px;
+.craft-step button, .full-render {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
-  border: 1px solid var(--border-card);
-  background: var(--bg-card);
 }
 
-.teams button, .craft-tools a, .craft-tools button, .craft-actions a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 16px;
-  font-size: .82rem;
-  font-weight: 600;
-  min-height: 40px;
-  border-radius: 9px;
+.craft-step button {
+  background: var(--bg-settings);
+  border: 1px solid var(--border-card);
   color: var(--purple-200);
 }
 
-.teams button[aria-pressed=true] {
-  background: #422261;
-  color: white;
+.craft-step button:hover, .full-render:hover {
+  background: #38234f;
+  border-color: var(--purple-400);
 }
+
+.craft-step button:active { background: var(--purple-700); }
+
+.position {
+  width: 70px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  font-size: .87rem;
+  white-space: nowrap;
+}
+
+.position b { color: var(--text-primary); }
 
 .craft {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 35%);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) minmax(345px, 35%);
+  background: var(--bg-settings);
   border: 1px solid var(--border-card);
-  border-radius: 20px;
-  background: linear-gradient(115deg, #100e1a 42%, #231435);
+  border-radius: 18px;
+  overflow: hidden;
 }
 
 .craft-art {
+  display: grid;
+  grid-template-rows: 52px 1fr 40px;
+  align-items: center;
+  min-width: 0;
+  background: radial-gradient(ellipse at 48% 50%, #1b1f2a, #101118 80%);
+}
+
+.craft-tools { padding: 10px 12px 0 18px; color: var(--text-secondary); }
+
+.teams, .sides {
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--border-card);
+  border-radius: 10px;
+  background: #0c0a14aa;
+}
+
+.teams button, .sides button, .expand-grid, .craft-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-radius: 7px;
+  min-height: 36px;
+  padding: 0 16px;
+}
+
+.sides button { min-height: 30px; padding: 0 12px; font-size: .78rem; }
+.teams button:hover, .sides button:hover, .collection .expand-grid:hover { color: white; }
+.teams button[aria-pressed=true], .sides button[aria-pressed=true] {
+  background: #392053;
+  color: var(--purple-100);
+}
+
+.collection .craft-image {
+  display: block;
+  position: relative;
+  aspect-ratio: 3;
+  width: 100%;
+  touch-action: pan-y pinch-zoom;
+  cursor: zoom-in;
+}
+
+.craft-image:focus-visible { outline-offset: -4px; }
+
+/* Frame one side of the original 1600 × 1344 card, with no change to the image file. */
+.craft-image img, .craft-strip img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 17.5%;
+  mask-image: linear-gradient(transparent, black 8%, black 92%, transparent);
+}
+
+.craft-image img { position: absolute; inset: 0; height: 100%; }
+.craft-image.back img { object-position: 50% 84.5%; }
+
+.collection .render-credit {
+  justify-self: end;
+  font-size: .71rem;
+  color: #a79fb7;
+  padding: 8px 18px;
+}
+
+.craft-info {
+  border-left: 1px solid var(--border-card);
+  padding: clamp(20px, 2.1vw, 28px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   min-width: 0;
-  border-radius: 20px 0 0 20px;
-  background: radial-gradient(ellipse at 38% 36%, #18342d, #101218 74%);
-  overflow: hidden;
+  container-type: inline-size;
 }
 
-.craft-image {
-  position: relative;
-  display: block;
-  margin: auto 0;
-  width: 100%;
-  aspect-ratio: 3 / 1;
-  touch-action: pan-y pinch-zoom;
-}
-
-.craft-image:focus-visible { outline-offset: -4px; }
-.craft-image img {
-  position: absolute;
-  inset: 0;
-  mask-image: linear-gradient(transparent, black 8%, black 92%, transparent);
-}
-
-/* Frame each side of the original 1600 × 1344 render. The full card is linked. */
-.craft-image img, .craft-strip img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 17.5%;
-}
-
-.craft-image.back img { object-position: 50% 84.5%; }
-
-.craft-tools {
-  justify-content: center;
-  gap: 6px;
-  padding: 6px 0 12px;
-}
-
-.craft-tools button, .craft-tools a { color: #c9c6d6; }
-.craft-tools button, .craft-tools a:hover, .craft-step button:hover, .teams button:hover {
-  background-color: #ffffff0f;
-}
-
-.craft-info {
-  align-self: center;
-  padding: clamp(20px, 2.3vw, 32px);
-  min-width: 0;
-}
-
+.craft-meta { gap: 6px; }
 .craft-type, .craft-values dt {
   font-size: .72rem;
-  color: var(--purple-200);
-  font-weight: 600;
+  color: var(--purple-300);
+  font-weight: 650;
   text-transform: uppercase;
-  letter-spacing: .12em;
+  letter-spacing: .1em;
 }
 
+.craft-wear { font-size: .8rem; color: var(--text-secondary); white-space: nowrap; }
+
 .craft-name {
-  font-size: clamp(1.55rem, 2.6vw, 2.2rem);
-  line-height: 1.09;
+  font-size: clamp(1.1rem, 8cqi, 2rem);
+  line-height: 1.15;
   letter-spacing: -.04em;
-  margin: 6px 0;
-  text-wrap: balance;
+  margin: 7px 0 18px;
   overflow-wrap: anywhere;
 }
 
-.craft-wear { color: var(--mint); font-size: .88rem; }
 .craft-values {
-  gap: 24px;
-  margin-top: 16px;
-  border-top: 1px solid var(--border-card);
-  padding: 14px 0 8px;
+  border-block: 1px solid var(--border-card);
+  padding: 11px 0;
+  justify-content: space-between;
 }
 
+.craft-values dt { color: var(--text-secondary); font-size: .67rem; }
 .craft-values dd {
-  font: 500 .86rem/1.7 ui-monospace, Consolas, monospace;
+  font: 500 .87rem/1.7 ui-monospace, Consolas, monospace;
+  color: var(--purple-100);
   overflow-wrap: anywhere;
   user-select: all;
 }
@@ -196,59 +226,96 @@
 .craft-details {
   display: grid;
   align-content: center;
-  min-height: 68px;
+  min-height: 114px;
+  padding-block: 9px;
   list-style: none;
 }
+
 .craft-details:empty::before {
   content: 'No stickers or charms';
   color: var(--text-secondary);
   font-size: .82rem;
 }
-.craft-details li { font-size: .82rem; gap: 7px; }
-.craft-details img { width: 44px; height: 34px; object-fit: contain; }
-.craft-actions { margin-top: 16px; }
-.craft-actions .inspect { background: var(--purple-600); color: white; }
-.craft-actions .inspect:hover { background: var(--purple-500); }
-.craft-actions .inventory { padding: 0 4px; }
 
-.craft-index { margin: 20px 0 10px; }
-.craft-index strong { font-size: .95rem; }
-.craft-step, .craft-source { color: #b7adca; font-size: .8rem; }
-.craft-step span { font-variant-numeric: tabular-nums; min-width: 36px; text-align: center; }
-.craft-step button {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1px solid var(--border-card);
-  font-size: 1.2rem;
-  color: var(--purple-200);
-}
+.craft-details li { font-size: .81rem; gap: 8px; line-height: 1.3; }
+.craft-details img { flex: none; width: 38px; height: 32px; object-fit: contain; }
+.craft-details .quantity { color: var(--purple-200); font-variant-numeric: tabular-nums; }
+
+.craft-actions a { min-height: 44px; padding: 0 12px; }
+.craft-actions .inspect { background: var(--purple-600); color: white; flex: 1; }
+.craft-actions .inspect:hover { background: var(--purple-500); }
+
+.craft-index { margin: 20px 0 12px; }
+.collection .expand-grid { font-size: .83rem; color: var(--purple-200); padding: 0 4px; min-height: 44px; }
+.expand-grid svg { width: 16px; height: 16px; }
 
 .craft-strip {
+  --columns: 7;
+  --gap: 10px;
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 8px;
+  grid-auto-flow: column;
+  grid-auto-columns: max(148px, calc((100% + var(--gap)) / var(--columns) - var(--gap)));
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-color: #583578 transparent;
+  scrollbar-width: thin;
+  padding: 2px 0 8px;
+}
+
+.craft-strip.expanded {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(auto-fill, minmax(min(144px, 48%), 1fr));
 }
 
 .craft-strip button {
+  position: relative;
   display: grid;
-  align-items: center;
-  width: 100%;
-  background: #13161e;
-  min-height: 48px;
-  aspect-ratio: 1.83;
-  border: 2px solid transparent;
-  border-radius: 10px;
+  align-content: center;
+  gap: 6px;
+  padding: 10px 0 8px;
+  background: #13131e;
+  color: #c1b6d5;
+  border: 1px solid #ffffff0f;
+  border-radius: 11px;
   overflow: hidden;
 }
 
-.craft-strip img { height: auto; aspect-ratio: 3; }
-.craft-strip button:hover { border-color: var(--purple-300); }
-.craft-strip button[aria-pressed=true] { border-color: var(--mint); background: #122a26; }
-.craft-source { margin-top: 10px; font-size: .73rem; flex-wrap: wrap; gap: 2px 12px; }
-.craft-source a:hover, .inventory:hover, .story a { color: var(--purple-200); text-decoration: underline; }
+.craft-strip button:focus-visible { outline-offset: -3px; }
+.craft-strip img { aspect-ratio: 3; min-width: 0; }
+.craft-strip small { display: none; }
+.craft-strip.expanded small { display: block; font-size: .68rem; color: var(--text-secondary); }
+.craft-strip span {
+  font-size: .75rem;
+  font-weight: 550;
+  padding: 0 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
-.story { max-width: 720px; margin: 30px auto 0; }
+.craft-strip button:hover { border-color: var(--purple-400); }
+.craft-strip button[aria-pressed=true] {
+  border-color: var(--purple-300);
+  background: #231637;
+  color: white;
+}
+
+.craft-strip button[aria-pressed=true]::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--purple-300);
+  border-radius: inherit;
+}
+
+.sync-status { color: var(--text-secondary); font-size: .73rem; min-height: 1.6em; }
+.collection .render-credit:hover, .craft-actions .inventory:hover, .story a {
+  color: var(--purple-200);
+  text-decoration: underline;
+}
+
+.story { max-width: 720px; margin: 24px auto 0; }
 .years { position: relative; }
 .years::before {
   content: '';
@@ -278,43 +345,59 @@
 }
 
 .years button[aria-pressed=true], .years button:hover { color: var(--text-primary); }
-.years button[aria-pressed=true]::after { background: var(--mint); box-shadow: 0 0 0 5px #92efbd22; }
+.years button[aria-pressed=true]::after {
+  background: var(--purple-300);
+  box-shadow: 0 0 0 5px var(--border-card);
+}
+
 .chapters { text-align: center; margin: 20px auto 0; max-width: 560px; }
 .chapters h2 { font-size: 1.13rem; color: var(--purple-100); margin-bottom: 6px; }
 .chapters p { font-size: .92rem; color: #bbb2cc; }
 
-@media (min-width: 861px) and (max-width: 1199px) {
-  .craft-name { font-size: 1.55rem; }
+@media (max-width: 1080px) {
+  .craft-strip { --columns: 6; }
 }
 
 @media (max-width: 860px) {
   .collection { padding: 80px 16px 0; }
   .craft { grid-template-columns: minmax(0, 1fr); }
-  .craft-art { border-radius: 20px 20px 0 0; padding-top: 10px; }
-  .craft-info { padding: 18px; }
-  .craft-name { font-size: clamp(1.35rem, 5.6vw, 1.8rem); }
-  .craft-values { margin-top: 10px; padding-top: 10px; }
-  .craft-actions { margin-top: 10px; }
-  .craft-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-  .craft-strip button { max-height: 86px; }
-  .craft-tools button, .craft-tools a, .craft-actions a, .teams button { min-height: 44px; }
-  .craft-tools { padding: 2px 0 6px; }
-  .craft-index { margin-top: 10px; }
-  .craft-step button { width: 44px; height: 44px; }
+  .craft-art { grid-template-rows: 52px 1fr 32px; }
+  .craft-tools { padding: 4px 10px 0 12px; }
+  .craft-info { padding: 16px 18px; border-left: 0; border-top: 1px solid var(--border-card); }
+  .craft-name { margin: 4px 0 12px; font-size: clamp(1.1rem, 8cqi, 1.6rem); }
+  .craft-values { padding: 8px 0; }
+  .craft-details { padding-block: 8px; min-height: 100px; }
+  .craft-details img { height: 28px; }
+  .craft-strip { --columns: 5; --gap: 8px; }
+  .teams button, .sides button { min-height: 38px; }
+  .craft-index { margin: 14px 0 8px; }
   .story { margin-top: 18px; }
-  .loadout-link { padding: 12px 16px; }
   .steam-hours { font-size: .75rem; }
 }
 
-@media (max-width: 480px) {
-  .collection-heading { flex-wrap: wrap; margin-bottom: 12px; gap: 8px; }
-  .collection h1 { font-size: clamp(1.25rem, 5.6vw, 1.6rem); }
-  .teams button { min-width: 42px; padding: 0 8px; }
+@media (max-width: 620px) {
+  .collection-heading { margin-bottom: 12px; }
+  .collection h1 { font-size: clamp(1.1rem, 5.5vw, 1.7rem); }
+  .craft-strip { --columns: 4; }
+  .craft-step { gap: 2px; }
+  .position { width: 52px; font-size: .75rem; }
+  .teams button { padding: 0 14px; }
   .craft-values dd { font-size: .78rem; }
-  .craft-values { gap: 14px; justify-content: space-between; }
-  .craft-info { padding: 15px; }
   .craft-details li { font-size: .78rem; }
-  .craft-actions { gap: 6px; }
-  .craft-strip button { aspect-ratio: auto; }
-  .craft-source { font-size: .7rem; }
+}
+
+@media (max-width: 480px) {
+  .craft-strip { --columns: 3; }
+  .craft-info { padding: 14px; }
+  .craft-actions { gap: 4px; }
+  .craft-actions a { padding-inline: 8px; }
+  .craft-type { letter-spacing: .06em; }
+  .craft-strip span { font-size: .7rem; }
+}
+
+@media (max-width: 340px) {
+  .collection { padding-inline: 10px; }
+  .craft-step { gap: 0; }
+  .position { width: 46px; }
+  .teams button { padding-inline: 11px; }
 }

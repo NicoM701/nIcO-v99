@@ -19,9 +19,11 @@ Personal gaming hub & config viewer for **nIcO v99**.
 `/loadout` displays a curated set of public Steam items. Each entry in
 `js/crafts.js` pairs an asset ID and inspect certificate with one original
 1600 × 1344 JPG from [SteamInventory.gg](https://steaminventory.gg/tools/screenshot).
-The gallery frames the two sides with CSS. The full card is available through
-“Full render”. Sticker and charm icons come from Steam's item descriptions.
-The CT and T filters describe which side can use a finish, not equipped slots.
+The gallery frames the two sides with CSS. Open the full card by selecting
+the image or the expand icon. The selected side stays visible while browsing.
+“Show all” expands the thumbnail strip into a grid. Sticker and charm icons
+come from Steam's item descriptions. The CT and T filters indicate which
+side can use each finish.
 
 `/api/steam` reads v99's public profile and inventory with a one-hour CDN cache.
 It exposes only the account's CS2 hours and a match status for each selected
@@ -32,6 +34,8 @@ shows the start year instead of an estimated hour count. A missing or changed
 item is shown as a saved craft. To change the selection, update the certificate,
 float, pattern and details together with a fresh render and icons in
 `assets/loadout/`. Use a new image filename for a changed craft.
+
+### CS2 settings
 
 The website is powered by the `config.cfg` file.
 
@@ -74,6 +78,12 @@ The website is powered by the `config.cfg` file.
 npm ci
 npm test
 ```
+
+For a local layout check, install the Playwright headless shell once with
+`npx playwright install chromium --only-shell`, then run `npm run test:layout`.
+The test clicks a fixed screen coordinate through two complete gallery cycles,
+checks the viewer dimensions, and verifies the home columns on desktop. It
+uses local assets and simulated Steam and visitor responses.
 
 GitHub Actions runs these tests for pull requests and pushes to `main`.
 API tests execute the production Lua script with simulated Redis commands;
