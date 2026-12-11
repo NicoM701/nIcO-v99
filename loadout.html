@@ -5,11 +5,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Green Loadout — nIcO v99</title>
-  <meta name="description" content="nIcO v99 — CS2 crafts, stickers, charms and the story of my green loadout" />
+  <meta name="description" content="nIcO v99 — My green CS2 collection with stickers, charms and acquisition dates" />
 
   <!-- Open Graph -->
   <meta property="og:title" content="Green Loadout — nIcO v99" />
-  <meta property="og:description" content="nIcO v99 — CS2 crafts, stickers, charms and the story of my green loadout" />
+  <meta property="og:description" content="nIcO v99 — My green CS2 collection with stickers, charms and acquisition dates" />
   <meta property="og:image" content="https://nicov99.vercel.app/assets/loadout/jormungandr.jpg" />
   <meta property="og:url" content="https://nicov99.vercel.app/loadout" />
   <meta property="og:type" content="website" />
@@ -81,13 +81,13 @@
             <button data-side="front" aria-pressed="true">Front</button>
             <button data-side="back" aria-pressed="false">Back</button>
           </div>
-          <a class="full-render" target="_blank" rel="noopener" aria-label="Open full-size render" title="Full render">
+          <button class="full-render" type="button" aria-haspopup="dialog" aria-label="Open full-size render" title="Full render">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
-          </a>
+          </button>
         </div>
-        <a class="craft-image" target="_blank" rel="noopener" aria-label="Open full-size render of both sides">
+        <button class="craft-image" type="button" aria-haspopup="dialog" aria-label="Open full-size render of both sides">
           <img alt="" width="1600" height="1344" fetchpriority="high">
-        </a>
+        </button>
         <a class="render-credit" href="https://steaminventory.gg/tools/screenshot" target="_blank" rel="noopener noreferrer">SteamInventory.gg ↗</a>
       </div>
       <div class="craft-info">
@@ -98,6 +98,7 @@
         <dl class="craft-values">
           <div><dt>Float</dt><dd class="craft-float"></dd></div>
           <div><dt>Pattern</dt><dd class="craft-pattern"></dd></div>
+          <div class="acquired"><dt>Acquired</dt><dd><time></time></dd></div>
         </dl>
         <ul class="craft-details"></ul>
         <div class="craft-actions">
@@ -119,32 +120,10 @@
     </div>
     <div class="craft-strip" id="crafts" role="group" aria-label="Select a craft"></div>
     <p class="sync-status"></p>
-    <section class="story" aria-label="My Counter-Strike timeline">
-      <div class="years" role="group" aria-label="Choose a chapter">
-        <button aria-pressed="false">2014</button>
-        <button aria-pressed="false">2020</button>
-        <button aria-pressed="true">2022</button>
-        <button aria-pressed="false">Today</button>
-      </div>
-      <div class="chapters" aria-live="polite">
-        <article hidden>
-          <h2>22 December 2014 · My first game</h2>
-          <p>I started playing CS:GO at 15:44:09 GMT. That was years before I became nIcO v99.</p>
-        </article>
-        <article hidden>
-          <h2>The final version</h2>
-          <p>After losing access to nIcO v98, I created nIcO v99. This one’s staying.</p>
-        </article>
-        <article>
-          <h2>28 August 2022 · Why green?</h2>
-          <p>I was on Discord with friends, recording on Snapchat, when I unboxed an M9 Gamma Doppler Phase 3. That’s where my green loadout started.</p>
-        </article>
-        <article hidden>
-          <h2 data-hours>Playing CS since 2014</h2>
-          <p>These are my picks from <a href="https://steamcommunity.com/id/nIcOv99/inventory/" target="_blank" rel="noopener noreferrer">my Steam inventory</a>. The hours on v99 only cover this account.</p>
-        </article>
-      </div>
-    </section>
+    <dialog class="render-dialog" aria-label="Both sides of the craft">
+      <form method="dialog"><button aria-label="Close full render">×</button></form>
+      <div class="render-sheet"><img alt="" width="1600" height="1344"></div>
+    </dialog>
   </main>
 
   <footer class="footer">

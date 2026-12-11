@@ -66,6 +66,9 @@ test('each selected craft has a distinct inspect link and local two-sided render
     assert.ok(Number(craft.wear) >= 0 && Number(craft.wear) <= 1);
     assert.match(craft.pattern, /^\d+$/);
     assert.ok(['both', 'ct', 't'].includes(craft.team));
+    assert.ok(!(craft.acquired && craft.recorded), 'Use a single date for ' + craft.slug);
+    const date = craft.acquired || craft.recorded;
+    if (date) assert.equal(new Date(date).toISOString().slice(0, 10), date);
     const image = await readFile(new URL('../assets/loadout/' + craft.slug + '.jpg', import.meta.url));
     assert.equal(image.readUInt16BE(0), 0xffd8);
     for (const detail of craft.details) {
@@ -73,4 +76,13 @@ test('each selected craft has a distinct inspect link and local two-sided render
       assert.equal(icon.readUInt32BE(0), 0x89504e47);
     }
   }
+});
+
+test('distinct Electrum crafts keep their own pattern, attachments and receipt dates', () => {
+  const electrum = crafts.filter(c => c.finish === 'Electrum');
+  assert.equal(electrum.length, 2);
+  assert.deepEqual(electrum.map(c => [c.pattern, c.details[0].count, c.acquired]), [
+    ['120', 4, '2026-07-08'], ['555', 5, '2026-07-08']
+  ]);
+  assert.equal(crafts.find(c => c.slug === 'glock').charmTemplate, 12101);
 });

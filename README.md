@@ -25,6 +25,16 @@ the image or the expand icon. The selected side stays visible while browsing.
 come from Steam's item descriptions. The CT and T filters indicate which
 side can use each finish.
 
+The gallery stores a calendar date per craft. `acquired` is the documented
+incoming event (the original unboxing for the M9). `recorded` is an upper
+bound from a later confirmed inventory event when the acquisition is unclear.
+The interface labels this “In inventory by”. Missing dates display “Unknown”.
+Price, trade partner and account history are not part of this data.
+
+The Semi-Precious charm with Steam template 12101 has a green hue correction
+in the viewer, thumbnails and full-size dialog. The original renderer output
+uses the purple default. Recheck the overlay if the source framing changes.
+
 `/api/steam` reads v99's public profile and inventory with a one-hour CDN cache.
 It exposes only the account's CS2 hours and a match status for each selected
 certificate. When Steam withholds the inventory, a matching asset, class and

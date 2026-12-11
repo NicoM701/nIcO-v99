@@ -35,6 +35,7 @@ async function check(width, height, touch = false) {
   // Simulate a wide font and a full set of attachments, including while media loads.
   await page.addStyleTag({ content: '.craft-name { font-family: Verdana, sans-serif; }' });
   const first = await next.boundingBox();
+  assert.equal(await page.locator('.story, .years').count(), 0);
   const x = first.x + first.width / 2;
   const y = first.y + first.height / 2;
   const stage = await page.locator('.craft').boundingBox();
@@ -43,12 +44,23 @@ async function check(width, height, touch = false) {
     if (touch) await page.touchscreen.tap(x, y);
     else await page.mouse.click(x, y);
     const active = await strip.locator('[aria-pressed=true]').getAttribute('data-slug');
-    assert.equal(active, crafts[i % crafts.length].slug, 'Missed click at ' + width + 'px');
+    const item = crafts[i % crafts.length];
+    assert.equal(active, item.slug, 'Missed click at ' + width + 'px');
+    assert.equal(await page.locator('.acquired time').getAttribute('datetime'), item.acquired || item.recorded || null);
+    if (item.recorded) assert.equal(await page.locator('.acquired dt').innerText().then(s => s.toLowerCase()), 'in inventory by');
     assert.deepEqual(await next.boundingBox(), first, 'Next button moved at ' + width + 'px');
     assert.deepEqual(await page.locator('.craft').boundingBox(), stage, 'Viewer moved for ' + active + ' at ' + width + 'px');
   }
   await page.locator('[data-side=back]').click();
   assert.ok(await page.locator('.craft-image.back').isVisible());
+  await strip.locator('[data-slug=glock]').click();
+  assert.ok(await page.locator('.craft-image.back.green-gem').isVisible());
+  assert.ok(await page.locator('[data-slug=glock] .green-gem').isVisible());
+  await page.locator('.full-render').click();
+  assert.ok(await page.locator('dialog[open] .render-sheet.green-gem').isVisible());
+  await page.keyboard.press('Escape');
+  await next.click();
+  assert.equal(await page.locator('.craft-image.green-gem').count(), 0);
   await page.locator('.expand-grid').click();
   assert.equal(await strip.locator('button').count(), crafts.length);
   for (const team of ['ct', 't', 'all']) {

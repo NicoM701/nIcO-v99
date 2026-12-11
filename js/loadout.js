@@ -12,8 +12,9 @@ export async function updateSteam(root) {
   }
   const data = await steamRequest;
   if (!root.isConnected) return;
-  if (Number.isSafeInteger(data?.hours) && data.hours >= 0) {
-    root.querySelector('[data-hours]').textContent = data.hours.toLocaleString('en-US') + ' CS2 hours on v99';
+  const hours = root.querySelector('[data-hours]');
+  if (hours && Number.isSafeInteger(data?.hours) && data.hours >= 0) {
+    hours.textContent = data.hours.toLocaleString('en-US') + ' CS2 hours on v99';
   }
   return data?.items;
 }
@@ -26,8 +27,8 @@ export function initLoadout(root) {
   const sides = root.querySelectorAll('[data-side]');
   const expand = find('.expand-grid');
   const teams = root.querySelectorAll('[data-team]');
-  const years = root.querySelectorAll('.years button');
-  const chapters = root.querySelectorAll('.chapters article');
+  const dialog = find('.render-dialog');
+  const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   const status = find('.sync-status');
   let selection = crafts;
   let active = crafts[0];
@@ -60,13 +61,24 @@ export function initLoadout(root) {
   function show(item) {
     active = item;
     const path = '/assets/loadout/' + item.slug + '.jpg';
-    image.src = picture.href = find('.full-render').href = path;
+    image.src = path;
+    picture.classList.toggle('green-gem', item.charmTemplate === 12101);
     image.alt = item.type + ' | ' + item.finish;
     find('.craft-type').textContent = item.type;
     find('.craft-name').textContent = item.finish;
     find('.craft-wear').textContent = item.exterior;
     find('.craft-float').textContent = item.wear;
     find('.craft-pattern').textContent = item.pattern;
+    const date = item.acquired || item.recorded;
+    const time = find('.acquired time');
+    find('.acquired dt').textContent = item.recorded ? 'In inventory by' : item.slug === 'm9' ? 'Unboxed' : 'Acquired';
+    if (date) {
+      time.dateTime = date;
+      time.textContent = dateFormat.format(new Date(date));
+    } else {
+      time.removeAttribute('datetime');
+      time.textContent = 'Unknown';
+    }
     find('.inspect').href = 'steam://run/730//+csgo_econ_action_preview%20' + item.certificate;
     find('.inventory').href = 'https://steamcommunity.com/profiles/76561199070271898/inventory/#730_2_' + item.id;
     const current = document.createElement('b');
@@ -77,6 +89,7 @@ export function initLoadout(root) {
       const badge = document.createElement('img');
       badge.src = '/assets/loadout/' + icon;
       badge.alt = '';
+      if (item.charmTemplate === 12101 && label === 'Charm: Semi-Precious') badge.className = 'green-gem-icon';
       row.append(badge);
       if (count > 1) {
         const quantity = document.createElement('span');
@@ -85,6 +98,12 @@ export function initLoadout(root) {
         row.append(quantity);
       }
       row.append(label);
+      if (item.charmTemplate && label.startsWith('Charm:')) {
+        const seed = document.createElement('small');
+        seed.textContent = '#' + item.charmTemplate;
+        seed.title = 'Charm template';
+        row.append(seed);
+      }
       return row;
     }));
     for (const button of strip.children) {
@@ -100,7 +119,7 @@ export function initLoadout(root) {
     strip.replaceChildren(...selection.map(item => {
       const button = document.createElement('button');
       button.dataset.slug = item.slug;
-      button.title = item.type + ' | ' + item.finish;
+      button.title = [item.type, item.finish, item.variant].filter(Boolean).join(' | ');
       button.setAttribute('aria-label', button.title);
       const thumb = document.createElement('img');
       thumb.alt = '';
@@ -109,9 +128,13 @@ export function initLoadout(root) {
       thumb.src = '/assets/loadout/' + item.slug + '.jpg';
       const name = document.createElement('span');
       const type = document.createElement('small');
-      type.textContent = item.type;
-      name.append(type, item.finish);
-      button.append(thumb, name);
+      type.textContent = item.variant ? item.type + ' · ' + item.finish : item.type;
+      name.append(type, item.variant || item.finish);
+      const frame = document.createElement('div');
+      frame.className = 'thumb-frame';
+      frame.classList.toggle('green-gem', item.charmTemplate === 12101);
+      frame.append(thumb);
+      button.append(frame, name);
       button.addEventListener('click', () => {
         show(item);
         if (find('.collection-heading').getBoundingClientRect().top < 54) {
@@ -132,6 +155,19 @@ export function initLoadout(root) {
     button.addEventListener('click', () => step(Number(button.dataset.step)));
   });
   sides.forEach(button => button.addEventListener('click', () => showSide(button.dataset.side)));
+  function displayRender() {
+    const sheet = dialog.querySelector('.render-sheet');
+    sheet.classList.toggle('green-gem', active.charmTemplate === 12101);
+    const full = sheet.querySelector('img');
+    full.src = image.src;
+    full.alt = image.alt;
+    dialog.showModal();
+  }
+  picture.addEventListener('click', displayRender);
+  find('.full-render').addEventListener('click', displayRender);
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
   expand.addEventListener('click', () => {
     const expanded = strip.classList.toggle('expanded');
     expand.setAttribute('aria-expanded', String(expanded));
@@ -139,7 +175,7 @@ export function initLoadout(root) {
     revealSelection();
   });
   root.addEventListener('keydown', event => {
-    if (event.altKey || event.metaKey || event.ctrlKey || event.target.closest('.story, .teams')) return;
+    if (dialog.open || event.altKey || event.metaKey || event.ctrlKey || event.target.closest('.teams')) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       step(event.key === 'ArrowLeft' ? -1 : 1);
@@ -163,12 +199,6 @@ export function initLoadout(root) {
     }
     start = null;
   }, { passive: false });
-
-  years.forEach((button, index) => button.addEventListener('click', () => {
-    years.forEach(year => year.setAttribute('aria-pressed', String(year === button)));
-    chapters.forEach((chapter, i) => { chapter.hidden = index !== i; });
-    if (button.textContent === '2022') show(crafts.find(c => c.slug === 'm9'));
-  }));
 
   filter('all');
   updateSteam(root).then(items => {

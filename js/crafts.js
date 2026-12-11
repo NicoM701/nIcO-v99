@@ -22,7 +22,9 @@ export const crafts = [
       }
     ],
     "certificate": "2939B0D5A4FC9928312809DC2C012D192D11CDB0DDC12A69912B4B23212839890A342929A9164B23212B39890A342929A9164B3D212B39890A342929A91614C9EA26976C2916AC934B3D212B39890A342929A91614B1B0BA976C29882C924128592D8B283E2129393714B2548B966C1C43AE1764EE2F766979B6C0289A788B5D",
-    "classInfo": "7993040607/6566610758"
+    "classInfo": "7993040607/6566610758",
+    "charmTemplate": 29855,
+    "acquired": "2023-02-19"
   },
   {
     "id": "49168336975",
@@ -35,7 +37,8 @@ export const crafts = [
     "pattern": "569",
     "details": [],
     "certificate": "87974817221230869F7B84A73C83AF81B784BF6D6F786084C73E83EFB5F78F60449539",
-    "classInfo": "7993038822/188530139"
+    "classInfo": "7993038822/188530139",
+    "acquired": "2022-08-28"
   },
   {
     "id": "49317258102",
@@ -54,7 +57,9 @@ export const crafts = [
       }
     ],
     "certificate": "97876151314B20968F9EB7179DBF92A793AF51514B7C94D75490FF8EE78F3596809F9787ABAABD5377D7D2118C15A8DA2427A2D6C7150C93A3ECA371",
-    "classInfo": "7993036140/7584467612"
+    "classInfo": "7993036140/7584467612",
+    "charmTemplate": 68994,
+    "acquired": "2025-11-01"
   },
   {
     "id": "49317002673",
@@ -73,7 +78,51 @@ export const crafts = [
       }
     ],
     "certificate": "8595347E135932849D81A5678DAD83B581BD7E654F6D86C5BAEDB6F5812784938D859598B8546D433AC0DEE5423BC8D24A90C5D540DB0D25DED1",
-    "classInfo": "7993042996/6276300776"
+    "classInfo": "7993042996/6276300776",
+    "charmTemplate": 12101,
+    "acquired": "2023-02-03"
+  },
+  {
+    "id": "52901858443",
+    "slug": "electrum-flyquest",
+    "team": "ct",
+    "variant": "FlyQuest ×4",
+    "type": "M4A1-S",
+    "finish": "Electrum",
+    "exterior": "Battle-Scarred",
+    "wear": "0.998399972915649414",
+    "pattern": "120",
+    "details": [
+      {
+        "label": "Sticker: FlyQuest (Foil) | Cologne 2026",
+        "count": 4,
+        "icon": "electrum-flyquest-0.png"
+      }
+    ],
+    "certificate": "4A5AC1D383C38F4B52766AD341624E7A4E72EEE4B4B1490A32285E42495AB41B674A4A0A8A770AE982770F42B94677284F42485AB41B284F424A5AB41B2845424E5AB41B77D2CE57750F4AE65DF122DB483A4267E3EE8E",
+    "classInfo": "8246896335/8521138864",
+    "acquired": "2026-07-08"
+  },
+  {
+    "id": "52867083673",
+    "slug": "electrum-deep",
+    "team": "ct",
+    "variant": "From The Deep ×5",
+    "type": "M4A1-S",
+    "finish": "Electrum",
+    "exterior": "Factory New",
+    "wear": "0.0507644563913345337",
+    "pattern": "555",
+    "details": [
+      {
+        "label": "Sticker: From The Deep",
+        "count": 5,
+        "icon": "electrum-deep-0.png"
+      }
+    ],
+    "certificate": "B2A22B694C4A76B3AA8E922BB99AB682B68A566E0D58B1F219B6D0A6BAB2A215969FB2B22E738FEAFB530FF7C273BC8CD0A6BAB6A215969FB2B272708F9A02678CF712DD218FD0A6BAB6A215969FB2B25FF08F68836F8CF712AB8B0ED0A6BAB6A215969FB2B288708F288A4E8CF76255408ED0A6BAB1A215969FB2B274F08FFEFBDC8CF73275E709DA20B0C2BA45547E39",
+    "classInfo": "8246941130/6278030537",
+    "acquired": "2026-07-08"
   },
   {
     "id": "47769336013",
@@ -97,7 +146,8 @@ export const crafts = [
       }
     ],
     "certificate": "F5E538046D0F44F4EDFCD502F3DDF3C5F1CD53672606F6B515F697E1FDF5E571F7D8F5F5C1B6C835A23F49B0E5A7414997E1FDF1E571F7D8F5F56937C823AE7AC8B03D97DEC897E1FDF7E571F7D8F5F5B5B4C85337C8CBB061567CC897E1FDF7E571F7D8F5F5B5B5C8E6A531C8B0759EE0CE97E1FDF5E571F7D8F5F55B37C83B98D74BB0912B5F489DC985F157F4E3FDF5E5D0C8BDE5CCB4B0B516DDCAB8002AC6B49571F78D5A1DCE",
-    "classInfo": "7993038462/7772389621"
+    "classInfo": "7993038462/7772389621",
+    "acquired": "2023-03-04"
   },
   {
     "id": "29046544654",
@@ -110,7 +160,8 @@ export const crafts = [
     "pattern": "563",
     "details": [],
     "certificate": "190997ABA58375013B39971E311C291D21D9A6F0F41A59AA1D71596911E5604631",
-    "classInfo": "7993037040/188530139"
+    "classInfo": "7993037040/188530139",
+    "acquired": "2023-03-11"
   },
   {
     "id": "49316826622",
@@ -129,7 +180,9 @@ export const crafts = [
       }
     ],
     "certificate": "8999771205553E8891B6A94C8AA18AB98DB13D6608568AC94A8EE1DDF9912B889E81899985B423408DC8CCFD0E34B7C49FC217C9D9536C8D573EF80F",
-    "classInfo": "7993040799/6276309105"
+    "classInfo": "7993040799/6276309105",
+    "charmTemplate": 78554,
+    "acquired": "2026-01-05"
   },
   {
     "id": "49316840266",
@@ -148,7 +201,9 @@ export const crafts = [
       }
     ],
     "certificate": "1404DE9299C8A3150C3234D0153C1024102CDFB39AF61754EE157C2E6414B615031C14041829BC8794555107A1592B5923CA625544B6941140033452",
-    "classInfo": "201490374/6276627699"
+    "classInfo": "201490374/6276627699",
+    "charmTemplate": 81954,
+    "acquired": "2026-01-12"
   },
   {
     "id": "47769400834",
@@ -172,7 +227,9 @@ export const crafts = [
       }
     ],
     "certificate": "B7A7355B2B4D06B6AFB09719BF9FB487B38F1479015EB4F709B6D5B2BFB7A746A1D5B2BFB6A746A1D5B2BFB5A746A1D5B2BFB4A746A1DFB6C7B315B6A0BFB7A7AD8A25C731F6F22CF59589FA52A1D8F7E75316B69B65F1C3",
-    "classInfo": "7993038513/6775217098"
+    "classInfo": "7993038513/6775217098",
+    "charmTemplate": 20708,
+    "acquired": "2023-03-11"
   },
   {
     "id": "47769157657",
@@ -196,7 +253,8 @@ export const crafts = [
       }
     ],
     "certificate": "908009101E6A219188ACB04E96B892A094A85856297993D03F93F29598908054B3F29598918054B3F29598928054B3F28998948054B38D909010AFBD909024D2AD910289AFD590907527F891E087329186989080B5ADBBB695D0D5FBC057AEDD00ED7CD0F054B37C7A3296",
-    "classInfo": "7993038028/7772389622"
+    "classInfo": "7993038028/7772389622",
+    "acquired": "2023-05-03"
   },
   {
     "id": "47562594850",
@@ -220,7 +278,10 @@ export const crafts = [
       }
     ],
     "certificate": "938331275D0422928B9EB33F90BB96A397AB453C6A6290D31195F1879B918346ABBE9393A750AE5E8306ADD6331182AFF1879B918346ABBE9393A750AE9315DAADD6531590AFF1879B918346ABBE9393A750AE830144AED6B3A492AFF19C9B908346ABAE21CE6F2DD68B24952EF19C9B928346ABAE1047172DD613651628FBECE39B3192849B9383D9AED96A9AD2D68218A9ACDE85B664ACC34B5992A5109B09",
-    "classInfo": "7993038650/7616977761"
+    "classInfo": "7993038650/7616977761",
+    "charmTemplate": 25944,
+    "acquired": "2024-06-08",
+    "variant": "On An Eco ×5"
   },
   {
     "id": "44751269148",
@@ -249,7 +310,9 @@ export const crafts = [
       }
     ],
     "certificate": "A5B5397F2D7E03A4BDA28526AF8DA695A19D613D064EA6E561A6C7B1ADA6B545B788A5A5556498CA99219BE0E59FFB99C7B1ADA6B545B788A5A5B564986168D29BE025564F9EC7B1ADA6B545B788A5A5E5E598F724C39BE0A59C439EC7B1ADA6B545B788A5A5E5E4988178F09BE0A5ED8799C7B1ADA5B544B788A5A555E498A86F5718E025B3099ECDA4D5A107A4B2ADA5B5B4987812AFE4E0E91F8E9AE8C39896E5F51427A0C8501CB9",
-    "classInfo": "7993038034/7246752291"
+    "classInfo": "7993038034/7246752291",
+    "charmTemplate": 82225,
+    "acquired": "2025-06-19"
   },
   {
     "id": "49316771863",
@@ -273,7 +336,9 @@ export const crafts = [
       }
     ],
     "certificate": "EFFF781F673358EEF7FCCFFBC7EBDFEBD71E4F6B03ECAFED8DEAE7EFFF1EED8DEAE7EEFF1EED8DEAE7EDFF1EED8DEAE7ECFF1EED87EE9FE74DEEF8E7EFFFA7D276888CAEAACFE2D4D0A25CB09CAFBF1804EB2C70A6DF",
-    "classInfo": "7993045977/8036457732"
+    "classInfo": "7993045977/8036457732",
+    "charmTemplate": 79351,
+    "acquired": "2023-03-04"
   },
   {
     "id": "43957390795",
@@ -297,7 +362,9 @@ export const crafts = [
       }
     ],
     "certificate": "85954E1E476526849DB8A53B87AD81B581BD740D7D6186C5E1E7918D87950187A88585B1C7B8F2AEB1BBC0ED8C90B8E7918D81950187A885851347B8CBD675BBC0591B82BBE7918D86950187A88585B146B8B515FFBBC0ED519638E7918D84950187A88585C5C5B88F13AD3BC065332CB9E7918D84950187A88585AB46B8D44B163BC03D2AB238ED84F59D2784928D859592B8E20BD5C4C0A63B87BAC84FB0E5C5D57B70871A03DC40",
-    "classInfo": "7993040534/6685753927"
+    "classInfo": "7993040534/6685753927",
+    "charmTemplate": 47870,
+    "acquired": "2023-09-17"
   },
   {
     "id": "49316462940",
@@ -321,7 +388,9 @@ export const crafts = [
       }
     ],
     "certificate": "2B3BF7A9DDF09C2A33030BB82A032A1B2F13B5E7D7C0286BF82E492E23283BE20F492E23293BE20F492E232A3BE20F492E232B3BE20F492423283BE20F16EB4D4E966EBBBE749643615B3C892A3C232B3B69160BA7956B6E3273F01466E7CBCB6B7BE3E129CAD391B5",
-    "classInfo": "7993051159/8030222661"
+    "classInfo": "7993051159/8030222661",
+    "charmTemplate": 42312,
+    "acquired": "2025-12-26"
   },
   {
     "id": "44381773667",
@@ -340,7 +409,9 @@ export const crafts = [
       }
     ],
     "certificate": "2131C29FD18B8420391C01FE260924112519EFA599CC2261B62049055129832037292131391C8FBCDD1E648D75211E6CA001A06171CF3EB9781B86",
-    "classInfo": "7993037476/6276379737"
+    "classInfo": "7993037476/6276379737",
+    "charmTemplate": 4078,
+    "acquired": "2022-10-25"
   },
   {
     "id": "47543989764",
@@ -359,7 +430,9 @@ export const crafts = [
       }
     ],
     "certificate": "7464F098AAFAC5756C5054D2715C7244704CE1FCC69C7734FC701C67047CD675627C74645349FC23743531CF26804A39A57CE834248714B0051F70",
-    "classInfo": "7993039137/7583453239"
+    "classInfo": "7993039137/7583453239",
+    "charmTemplate": 12403,
+    "acquired": "2022-10-13"
   },
   {
     "id": "29158490609",
@@ -378,7 +451,8 @@ export const crafts = [
       }
     ],
     "certificate": "918160127C5EFD8980B16593B992A195A96162757992D1D0F3949990811593F990E19519B3EBC4",
-    "classInfo": "7993043044/6276440902"
+    "classInfo": "7993043044/6276440902",
+    "acquired": "2023-03-18"
   },
   {
     "id": "47544146015",
@@ -397,7 +471,8 @@ export const crafts = [
       }
     ],
     "certificate": "2838F798C0A69929303608E32B0029182C10B3AB88C32B689C2B4A2D202838AC2A4A2D202938AC2A4A2D202A38AC2A4A2D202B38AC2A40385830DC5FCFA8",
-    "classInfo": "7993037937/6276299352"
+    "classInfo": "7993037937/6276299352",
+    "acquired": "2022-10-10"
   },
   {
     "id": "49316937759",
@@ -416,7 +491,9 @@ export const crafts = [
       }
     ],
     "certificate": "4A5AD5CAD996FD4B52506AB649624E7A4E72D6A2C7A3490A8648224B3A4EE84B5D424A5A63771C27C90A0FD237657507B9D66D0A1AA0BE4976343526",
-    "classInfo": "7993042121/7583361951"
+    "classInfo": "7993042121/7583361951",
+    "charmTemplate": 64106,
+    "acquired": "2023-02-03"
   },
   {
     "id": "49316504940",
@@ -435,7 +512,9 @@ export const crafts = [
       }
     ],
     "certificate": "9C8C705664472B9D8491BC3A9EB49EAC98A4172D027A9FDC0999F4D1EC8B3E9D8B949C8C90A1432875DCD9FBDBAAA3D10D7994DCCC6678981A158E7A",
-    "classInfo": "7993036882/6276305729"
+    "classInfo": "7993036882/6276305729",
+    "charmTemplate": 78458,
+    "acquired": "2025-12-26"
   },
   {
     "id": "49316696031",
@@ -454,7 +533,9 @@ export const crafts = [
       }
     ],
     "certificate": "D4C40B4B500863D5CCDFF472D6FCD6E4D0EC2C7A4737D79415D0BCF7A4D076D5C3DCD4C4D8E905ADBB9591C522BCEB993EDFC495843C3BD0EB1405F8",
-    "classInfo": "7993036706/6276298930"
+    "classInfo": "7993036706/6276298930",
+    "charmTemplate": 79848,
+    "acquired": "2022-10-22"
   },
   {
     "id": "49340461154",
@@ -473,7 +554,9 @@ export const crafts = [
       }
     ],
     "certificate": "9D8D7F7D337A2A9C8585BD0A97B59CAD99A54A0405439EDD7599F5CDED853F9C8A959D8D8BA002E8D3DCD896DA03A2D07041F8DDCD2E049C7A0D172D",
-    "classInfo": "7993038751/6276307424"
+    "classInfo": "7993038751/6276307424",
+    "charmTemplate": 19635,
+    "acquired": "2025-12-26"
   },
   {
     "id": "49317199132",
@@ -492,7 +575,9 @@ export const crafts = [
       }
     ],
     "certificate": "91810D6B334D26908996B16699B994A195A919792C7D92D1A1F9B0E199339086999181ADACDB5A0CD0D47329DAAFDCFB66FBD1C1291E95815328A8",
-    "classInfo": "7993036868/7583412567"
+    "classInfo": "7993036868/7583412567",
+    "charmTemplate": 67512,
+    "recorded": "2026-01-28"
   },
   {
     "id": "29158505318",
@@ -505,7 +590,8 @@ export const crafts = [
     "pattern": "991",
     "details": [],
     "certificate": "F0E016061D3F9CE8F2D035F3D8F3C0F4C879047411F3B02FF798F180F42CF472E0",
-    "classInfo": "7993040066/480085569"
+    "classInfo": "7993040066/480085569",
+    "acquired": "2023-03-18"
   },
   {
     "id": "51830460668",
@@ -524,7 +610,8 @@ export const crafts = [
       }
     ],
     "certificate": "F8E80459207239F9E0F0D871F0D0FBC8F4C012405C1CFBB806FB9AECF0F9E81DDEE5F8F8F8F8DDF8F878C7D5F8F8F8F8907AFA88F0D30F4181",
-    "classInfo": "7993040493/6276369276"
+    "classInfo": "7993040493/6276369276",
+    "acquired": "2026-05-22"
   },
   {
     "id": "49317093271",
@@ -543,7 +630,9 @@ export const crafts = [
       }
     ],
     "certificate": "8191163E1D5D368099A0A17E86A983B185B94C320B6582C12085E9D4F196238096898191C9BCF88D3341C49A96B8BECC545EADC1D15C3F852405AE4D",
-    "classInfo": "7993041560/7584786876"
+    "classInfo": "7993041560/7584786876",
+    "charmTemplate": 73565,
+    "acquired": "2025-12-27"
   },
   {
     "id": "49316982322",
@@ -562,7 +651,9 @@ export const crafts = [
       }
     ],
     "certificate": "D8C86A044D046FD9C0D2F822D0F0DBE8DCE067151404DB9890B0D9A8D07AD9CFD0D8C89AE5C0CF7EE79D9C9BF9E795AE315E98880131DAC57FED7C",
-    "classInfo": "7993036536/7583351570"
+    "classInfo": "7993036536/7583351570",
+    "charmTemplate": 46297,
+    "recorded": "2026-01-28"
   },
   {
     "id": "49317137827",
@@ -581,7 +672,9 @@ export const crafts = [
       }
     ],
     "certificate": "223281B9BDFE95233A0502DC250A2312261ACDAF8DC921628E244A6B52358023352A2232601F63AC0663673CF9401D6FCED2B06272C9C420A63155F4",
-    "classInfo": "7993041639/7583353900"
+    "classInfo": "7993041639/7583353900",
+    "charmTemplate": 45931,
+    "acquired": "2025-12-25"
   },
   {
     "id": "34529110054",
@@ -594,7 +687,8 @@ export const crafts = [
     "pattern": "412",
     "details": [],
     "certificate": "1707B1C7F6C797160F19379F123F1327132FCCCAB0FD14578B147F16671F3DF90DFF",
-    "classInfo": "7993042428/188530139"
+    "classInfo": "7993042428/188530139",
+    "acquired": "2024-08-23"
   },
   {
     "id": "49316964362",
@@ -613,7 +707,9 @@ export const crafts = [
       }
     ],
     "certificate": "E4F46E34703853E5FCF9C402E2CCE5D4E0DC5C39750EE7A477E38CD494F346E5F3ECE4F4A6D9BA2263A4A15A77D6DBA90CB1ACD9B44E06E603B57962",
-    "classInfo": "7993041261/7583353900"
+    "classInfo": "7993041261/7583353900",
+    "charmTemplate": 45354,
+    "acquired": "2023-01-25"
   },
   {
     "id": "30351447281",
@@ -626,6 +722,237 @@ export const crafts = [
     "pattern": "55",
     "details": [],
     "certificate": "B0A041196938C1A8A090A098B280B488386B015DB3F087D8B1C0A77E66053A",
-    "classInfo": "188530681/519977179"
+    "classInfo": "188530681/519977179",
+    "acquired": "2023-05-15"
+  },
+  {
+    "id": "50253864682",
+    "slug": "emerald-quartz",
+    "team": "both",
+    "type": "CZ75-Auto",
+    "finish": "Emerald Quartz",
+    "exterior": "Factory New",
+    "wear": "0.0449914373457431793",
+    "pattern": "706",
+    "details": [],
+    "certificate": "9C8C76216806279D84A3BC479AB49FAC98A46D0D7D759FDC5E99F4159DEC98593C3C72",
+    "classInfo": "7993048242/480085569",
+    "acquired": "2026-03-11"
+  },
+  {
+    "id": "48820410497",
+    "slug": "glock-nuclear",
+    "team": "t",
+    "type": "Glock-18",
+    "finish": "Nuclear Garden",
+    "exterior": "Factory New",
+    "wear": "0.0575838014483451843",
+    "pattern": "199",
+    "details": [],
+    "certificate": "9F8F1E2E2E702A9E879BBF0A99B79BAF9BA7612630749CDF589EF7FAEF9BF31CBA93",
+    "classInfo": "7993036235/480085569",
+    "acquired": "2026-01-05"
+  },
+  {
+    "id": "48246283508",
+    "slug": "dragon-tech",
+    "team": "t",
+    "type": "SG 553",
+    "finish": "Dragon Tech",
+    "exterior": "Minimal Wear",
+    "wear": "0.0944696366786956787",
+    "pattern": "436",
+    "details": [],
+    "certificate": "5949ADE09684EA58417E79A651715D695D6195ABDCB75A19ED5A3195582951BC18BB60",
+    "classInfo": "7993035664/188530139",
+    "acquired": "2025-12-05"
+  },
+  {
+    "id": "49704806538",
+    "slug": "acid-fade",
+    "team": "both",
+    "type": "SSG 08",
+    "finish": "Acid Fade",
+    "exterior": "Factory New",
+    "wear": "0.00518837897107005119",
+    "pattern": "312",
+    "details": [],
+    "certificate": "5949D388D5CCE058417179A458715A695D6191DFF1845A19E15B312C29414EAE5755",
+    "classInfo": "241578325/302028390",
+    "acquired": "2026-02-15"
+  },
+  {
+    "id": "49317076954",
+    "slug": "powercore",
+    "team": "both",
+    "type": "MP7",
+    "finish": "Powercore",
+    "exterior": "Factory New",
+    "wear": "0.0548652224242687225",
+    "pattern": "776",
+    "details": [
+      {
+        "label": "Charm: Dead Weight",
+        "count": 1,
+        "icon": "fuel-rod-0.png"
+      }
+    ],
+    "certificate": "0A1AD0B591D6BD0B122B2AC50F220E3A0E32D1FE88E1094A820C620B7A0EA80B1D020A1A2337E4DE3ECA4FBB11CD34479EDB274A5AF3E5098458796A",
+    "classInfo": "7993045592/7583361951",
+    "charmTemplate": 63481,
+    "acquired": "2023-03-04"
+  },
+  {
+    "id": "49316530727",
+    "slug": "malachite",
+    "team": "both",
+    "type": "Dual Berettas",
+    "finish": "Polished Malachite",
+    "exterior": "Factory New",
+    "wear": "0.0271759089082479477",
+    "pattern": "250",
+    "details": [
+      {
+        "label": "Charm: Pinch O' Salt",
+        "count": 1,
+        "icon": "scar-0.png"
+      }
+    ],
+    "certificate": "859522117F5E32849D87A50F8FAD87B581BD06457F6386C57F84ED84F59D2784928D859589B8494A2FC5C0BD2491BAC8072EB5C5D5347A813D965A49",
+    "classInfo": "7993036527/6276309105",
+    "charmTemplate": 81841,
+    "acquired": "2025-06-14"
+  },
+  {
+    "id": "49241385258",
+    "slug": "full-throttle",
+    "team": "ct",
+    "type": "M4A4",
+    "finish": "Full Throttle",
+    "exterior": "Minimal Wear",
+    "wear": "0.0999267846345901489",
+    "pattern": "12",
+    "details": [
+      {
+        "label": "Charm: Quick Silver",
+        "count": 1,
+        "icon": "full-throttle-0.png"
+      }
+    ],
+    "certificate": "AABA007825121DABB2BA8A63A082AC9AAE9240661844A9EAA6C287DAA208ABBDA2AABA9B9726E2DEEBEFCBC4A195E78164F7EBFA372AAF365B57BA",
+    "classInfo": "7993035662/7583372148",
+    "charmTemplate": 81949,
+    "recorded": "2026-01-25"
+  },
+  {
+    "id": "46813342748",
+    "slug": "tropical-breeze",
+    "team": "ct",
+    "type": "USP-S",
+    "finish": "Tropical Breeze",
+    "exterior": "Minimal Wear",
+    "wear": "0.0761959478259086609",
+    "pattern": "478",
+    "details": [
+      {
+        "label": "Charm: Lil' Goop",
+        "count": 1,
+        "icon": "tropical-breeze-0.png"
+      }
+    ],
+    "certificate": "BFAF2367140D11BEA7829F3BB597BC8FBB8720264F53BCFF61BCD7BECFA71DBEA8B7BFAF88828013BFFFFAEA0C1081F2424A33FFEF676ABD52C26269",
+    "classInfo": "7993036620/7583354494",
+    "charmTemplate": 43736,
+    "acquired": "2025-05-23"
+  },
+  {
+    "id": "53612104896",
+    "slug": "bamboozle",
+    "team": "t",
+    "type": "Tec-9",
+    "finish": "Bamboozle",
+    "exterior": "Factory New",
+    "wear": "0.00670393276959657669",
+    "pattern": "84",
+    "details": [],
+    "certificate": "3424F4ADABE8F3352C2A14F3321C3004300C9FEDDAEA3774605C8635443CBE4D31C0",
+    "classInfo": "7993038380/188530139",
+    "acquired": "2026-08-23"
+  },
+  {
+    "id": "53465364546",
+    "slug": "galigator",
+    "team": "t",
+    "type": "Galil AR",
+    "finish": "Galigator",
+    "exterior": "Factory New",
+    "wear": "0.0671610236167907715",
+    "pattern": "658",
+    "details": [],
+    "certificate": "EEFE2C1E4C7829EFF6E3CE74E5C6EADEEAD656794802EDAE7CEB8625EF9EEAC64C27BD",
+    "classInfo": "8247053441/480085569",
+    "acquired": "2026-08-23"
+  },
+  {
+    "id": "50255325992",
+    "slug": "pulse",
+    "team": "ct",
+    "type": "P2000",
+    "finish": "Pulse",
+    "exterior": "Factory New",
+    "wear": "0.00215294910594820976",
+    "pattern": "513",
+    "details": [],
+    "certificate": "E0F048362D7B5BE1F8C0C032E2C8E3D0E4D81D505438E3A061E48860E190E8F9F44013",
+    "classInfo": "7993041607/188530139",
+    "acquired": "2026-03-11"
+  },
+  {
+    "id": "49998196362",
+    "slug": "cz-eco",
+    "team": "both",
+    "type": "CZ75-Auto",
+    "finish": "Eco",
+    "exterior": "Factory New",
+    "wear": "0.0699897259473800659",
+    "pattern": "393",
+    "details": [],
+    "certificate": "5545DF88AAF5EF544D6A7590507D5165516D93F8E8B95615DC563D2125511EFC2E7D",
+    "classInfo": "7993039173/480085569",
+    "acquired": "2026-02-28"
+  },
+  {
+    "id": "49892976705",
+    "slug": "acid-hex",
+    "team": "t",
+    "type": "MAC-10",
+    "finish": "Acid Hex",
+    "exterior": "Factory New",
+    "wear": "0.0551016516983509064",
+    "pattern": "159",
+    "details": [],
+    "certificate": "0D1DCCDDE4E3B40C151C2D8207250F3D0935C8E98BE60E4D920C654F7D15DF6A2219",
+    "classInfo": "7993039205/302028390",
+    "acquired": "2026-02-24"
+  },
+  {
+    "id": "23307962708",
+    "slug": "pit-viper",
+    "team": "both",
+    "type": "AWP",
+    "finish": "Pit Viper",
+    "exterior": "Minimal Wear",
+    "wear": "0.105440773069858551",
+    "pattern": "143",
+    "details": [
+      {
+        "label": "Sticker: Drug War Veteran",
+        "count": 1,
+        "icon": "containment-0.png"
+      }
+    ],
+    "certificate": "85955117086FD39D8CA57E84AD81B581BD50675A6B86C50A84E7808D86950187ED84F581005E9B07",
+    "classInfo": "241583760/6276309213",
+    "acquired": "2021-09-10"
   }
 ];
