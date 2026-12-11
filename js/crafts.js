@@ -493,5 +493,139 @@ export const crafts = [
     ],
     "certificate": "91810D6B334D26908996B16699B994A195A919792C7D92D1A1F9B0E199339086999181ADACDB5A0CD0D47329DAAFDCFB66FBD1C1291E95815328A8",
     "classInfo": "7993036868/7583412567"
+  },
+  {
+    "id": "29158505318",
+    "slug": "emerald",
+    "team": "both",
+    "type": "Dual Berettas",
+    "finish": "Emerald",
+    "exterior": "Factory New",
+    "wear": "0.00984049681574106216",
+    "pattern": "991",
+    "details": [],
+    "certificate": "F0E016061D3F9CE8F2D035F3D8F3C0F4C879047411F3B02FF798F180F42CF472E0",
+    "classInfo": "7993040066/480085569"
+  },
+  {
+    "id": "51830460668",
+    "slug": "carved-jade",
+    "team": "ct",
+    "type": "Souvenir AUG",
+    "finish": "Carved Jade",
+    "exterior": "Factory New",
+    "wear": "0.016737181693315506",
+    "pattern": "510",
+    "details": [
+      {
+        "label": "Sticker: Natus Vincere (Gold) | Stockholm 2021",
+        "count": 1,
+        "icon": "carved-jade-0.png"
+      }
+    ],
+    "certificate": "F8E80459207239F9E0F0D871F0D0FBC8F4C012405C1CFBB806FB9AECF0F9E81DDEE5F8F8F8F8DDF8F878C7D5F8F8F8F8907AFA88F0D30F4181",
+    "classInfo": "7993040493/6276369276"
+  },
+  {
+    "id": "49317093271",
+    "slug": "tall-grass",
+    "team": "both",
+    "type": "MP7",
+    "finish": "Tall Grass",
+    "exterior": "Factory New",
+    "wear": "0.0159424785524606705",
+    "pattern": "545",
+    "details": [
+      {
+        "label": "Charm: Bomb Tag",
+        "count": 1,
+        "icon": "virus-1.png"
+      }
+    ],
+    "certificate": "8191163E1D5D368099A0A17E86A983B185B94C320B6582C12085E9D4F196238096898191C9BCF88D3341C49A96B8BECC545EADC1D15C3F852405AE4D",
+    "classInfo": "7993041560/7584786876"
+  },
+  {
+    "id": "49316982322",
+    "slug": "meow",
+    "team": "ct",
+    "type": "FAMAS",
+    "finish": "Meow 36",
+    "exterior": "Factory New",
+    "wear": "0.00449070287868380547",
+    "pattern": "72",
+    "details": [
+      {
+        "label": "Charm: Whittle Guy",
+        "count": 1,
+        "icon": "jungle-dashed-1.png"
+      }
+    ],
+    "certificate": "D8C86A044D046FD9C0D2F822D0F0DBE8DCE067151404DB9890B0D9A8D07AD9CFD0D8C89AE5C0CF7EE79D9C9BF9E795AE315E98880131DAC57FED7C",
+    "classInfo": "7993036536/7583351570"
+  },
+  {
+    "id": "49317137827",
+    "slug": "lush-ruins",
+    "team": "t",
+    "type": "SG 553",
+    "finish": "Lush Ruins",
+    "exterior": "Factory New",
+    "wear": "0.0575627647340297699",
+    "pattern": "812",
+    "details": [
+      {
+        "label": "Charm: Whittle Guy",
+        "count": 1,
+        "icon": "jungle-dashed-1.png"
+      }
+    ],
+    "certificate": "223281B9BDFE95233A0502DC250A2312261ACDAF8DC921628E244A6B52358023352A2232601F63AC0663673CF9401D6FCED2B06272C9C420A63155F4",
+    "classInfo": "7993041639/7583353900"
+  },
+  {
+    "id": "34529110054",
+    "slug": "poison-dart",
+    "team": "both",
+    "type": "M249",
+    "finish": "Emerald Poison Dart",
+    "exterior": "Factory New",
+    "wear": "0.0493000559508800507",
+    "pattern": "412",
+    "details": [],
+    "certificate": "1707B1C7F6C797160F19379F123F1327132FCCCAB0FD14578B147F16671F3DF90DFF",
+    "classInfo": "7993042428/188530139"
+  },
+  {
+    "id": "49316964362",
+    "slug": "jungle-thicket",
+    "team": "t",
+    "type": "Sawed-Off",
+    "finish": "Jungle Thicket",
+    "exterior": "Factory New",
+    "wear": "0.0479571521282196045",
+    "pattern": "915",
+    "details": [
+      {
+        "label": "Charm: Whittle Guy",
+        "count": 1,
+        "icon": "jungle-dashed-1.png"
+      }
+    ],
+    "certificate": "E4F46E34703853E5FCF9C402E2CCE5D4E0DC5C39750EE7A477E38CD494F346E5F3ECE4F4A6D9BA2263A4A15A77D6DBA90CB1ACD9B44E06E603B57962",
+    "classInfo": "7993041261/7583353900"
+  },
+  {
+    "id": "30351447281",
+    "slug": "jungle-tiger",
+    "team": "ct",
+    "type": "M4A4",
+    "finish": "Jungle Tiger",
+    "exterior": "Minimal Wear",
+    "wear": "0.0841932892799377441",
+    "pattern": "55",
+    "details": [],
+    "certificate": "B0A041196938C1A8A090A098B280B488386B015DB3F087D8B1C0A77E66053A",
+    "classInfo": "188530681/519977179"
   }
 ];
