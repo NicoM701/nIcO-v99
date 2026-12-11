@@ -611,7 +611,8 @@ export const crafts = [
     ],
     "certificate": "F8E80459207239F9E0F0D871F0D0FBC8F4C012405C1CFBB806FB9AECF0F9E81DDEE5F8F8F8F8DDF8F878C7D5F8F8F8F8907AFA88F0D30F4181",
     "classInfo": "7993040493/6276369276",
-    "acquired": "2026-05-22"
+    "acquired": "2026-05-22",
+    "variant": "NAVI · Stockholm"
   },
   {
     "id": "49317093271",
@@ -842,7 +843,7 @@ export const crafts = [
     "certificate": "AABA007825121DABB2BA8A63A082AC9AAE9240661844A9EAA6C287DAA208ABBDA2AABA9B9726E2DEEBEFCBC4A195E78164F7EBFA372AAF365B57BA",
     "classInfo": "7993035662/7583372148",
     "charmTemplate": 81949,
-    "recorded": "2026-01-25"
+    "acquired": "2025-11-02"
   },
   {
     "id": "46813342748",
@@ -954,5 +955,264 @@ export const crafts = [
     "certificate": "85955117086FD39D8CA57E84AD81B581BD50675A6B86C50A84E7808D86950187ED84F581005E9B07",
     "classInfo": "241583760/6276309213",
     "acquired": "2021-09-10"
+  },
+  {
+    "id": "50560341994",
+    "slug": "pine",
+    "team": "ct",
+    "type": "MP9",
+    "finish": "Pine",
+    "exterior": "Factory New",
+    "wear": "0.0485394746065139771",
+    "pattern": "399",
+    "details": [],
+    "certificate": "0111EBAE87ACBD00192321940B2900310539D5A39AEB02418E026979711960E59DF5",
+    "classInfo": "7993037513/302028390",
+    "acquired": "2026-03-23"
+  },
+  {
+    "id": "50344100894",
+    "slug": "garter",
+    "team": "t",
+    "type": "Tec-9",
+    "finish": "Garter-9",
+    "exterior": "Factory New",
+    "wear": "0.0688042342662811279",
+    "pattern": "541",
+    "details": [],
+    "certificate": "A3B33D2B5B6618A2BBBD8325A98BA193A79B1F71104FA0E33EA7CBD4D3BBEC9B386F",
+    "classInfo": "7993038434/302028390",
+    "acquired": "2026-03-14"
+  },
+  {
+    "id": "50274320467",
+    "slug": "turf",
+    "team": "ct",
+    "type": "P2000",
+    "finish": "Turf",
+    "exterior": "Factory New",
+    "wear": "0.0549481622874736786",
+    "pattern": "591",
+    "details": [],
+    "certificate": "0111D281D4A5BA00192121FA052902310539D2A385EA0241CE05696F7109F5449DF5",
+    "classInfo": "7993043647/188530139",
+    "acquired": "2026-03-12"
+  },
+  {
+    "id": "50253857881",
+    "slug": "green-plaid",
+    "team": "both",
+    "type": "CZ75-Auto",
+    "finish": "Green Plaid",
+    "exterior": "Factory New",
+    "wear": "0.0391788668930530548",
+    "pattern": "988",
+    "details": [],
+    "certificate": "6575BCED91FFDE647D5A458B674D6455615DE091E48C6625B9620DE864157224BFD755",
+    "classInfo": "7993045399/519977179",
+    "acquired": "2026-03-11"
+  },
+  {
+    "id": "49704913587",
+    "slug": "swamp",
+    "team": "both",
+    "type": "Zeus x27",
+    "finish": "Swamp DDPAT",
+    "exterior": "Factory New",
+    "wear": "0.0573775768280029297",
+    "pattern": "868",
+    "details": [],
+    "certificate": "4151F2D4D2D4F840595E61D04B694071457981C8EDAA4201A5472937315949F87321",
+    "classInfo": "7993037070/302028390",
+    "acquired": "2026-02-15"
+  },
+  {
+    "id": "49317162526",
+    "slug": "terrain",
+    "team": "both",
+    "type": "Negev",
+    "finish": "Terrain",
+    "exterior": "Factory New",
+    "wear": "0.0363655537366867065",
+    "pattern": "803",
+    "details": [
+      {
+        "label": "Charm: Bomb Tag",
+        "count": 1,
+        "icon": "virus-1.png"
+      }
+    ],
+    "certificate": "5848C684F884EF59404478C55A705B685C60D4B08BB05B18FB5E30592850FA594F50584810657872CB191D163EEA6715190C2B1808B59C5CBDD3FD00",
+    "classInfo": "7993039448/7583373370",
+    "charmTemplate": 74349,
+    "acquired": "2022-10-22"
+  },
+  {
+    "id": "49316636770",
+    "slug": "ossified",
+    "team": "t",
+    "type": "Tec-9",
+    "finish": "Ossified",
+    "exterior": "Factory New",
+    "wear": "0.000862076005432754755",
+    "pattern": "188",
+    "details": [
+      {
+        "label": "Charm: Lil' Chirp",
+        "count": 1,
+        "icon": "green-energy-0.png"
+      }
+    ],
+    "certificate": "C8D82A1848147FC9D0D6E8ECE0CBF8CCF03B314F1BCB8874C9A099B8C86AC9DFC0C8D8F4F58CAAEA898DD4A55DF78581CD1B88987212CB3D53915A",
+    "classInfo": "188531369/7608786046",
+    "charmTemplate": 60730,
+    "acquired": "2026-01-05"
+  },
+  {
+    "id": "49316404787",
+    "slug": "motherboard",
+    "team": "both",
+    "type": "MP7",
+    "finish": "Motherboard",
+    "exterior": "Factory New",
+    "wear": "0.0400326438248157501",
+    "pattern": "386",
+    "details": [
+      {
+        "label": "Charm: Dead Weight",
+        "count": 1,
+        "icon": "fuel-rod-0.png"
+      }
+    ],
+    "certificate": "5A4AE9E6A881ED5B427B7AD45C72586A5E629FA8D5B3591AD85932062A42F85B4D525A4A7367ADA0CC9A1F5EF35265170232101A0AEEBD59E6AE009C",
+    "classInfo": "7993036005/7583351510",
+    "charmTemplate": 62388,
+    "acquired": "2025-12-31"
+  },
+  {
+    "id": "49316948300",
+    "slug": "plastique",
+    "team": "both",
+    "type": "UMP-45",
+    "finish": "Plastique",
+    "exterior": "Factory New",
+    "wear": "0.0648898705840110779",
+    "pattern": "835",
+    "details": [
+      {
+        "label": "Charm: Dead Weight",
+        "count": 1,
+        "icon": "fuel-rod-0.png"
+      }
+    ],
+    "certificate": "82924E50115E35839A9AA21685AA86B286BA794B116E81C24184EA83F28A2083958A8292ABBFB4DF87C3C71FD109BDCF7E6DDAC2D26C6381F1F17FD4",
+    "classInfo": "7993043318/7583352916",
+    "charmTemplate": 61678,
+    "acquired": "2023-03-11"
+  },
+  {
+    "id": "49073518334",
+    "slug": "hot-shot",
+    "team": "ct",
+    "type": "Five-SeveN",
+    "finish": "Hot Shot",
+    "exterior": "Factory New",
+    "wear": "0.0143636902794241905",
+    "pattern": "939",
+    "details": [],
+    "certificate": "4252BCAFCBAAF4435A4162BB406A4072467AEDE9EFA14102E9452A7D3255B27FFB3A",
+    "classInfo": "7993041091/519977179",
+    "acquired": "2026-01-18"
+  },
+  {
+    "id": "48410704961",
+    "slug": "dream-glade",
+    "team": "t",
+    "type": "G3SG1",
+    "finish": "Dream Glade",
+    "exterior": "Field-Tested",
+    "wear": "0.16943754255771637",
+    "pattern": "451",
+    "details": [],
+    "certificate": "B2A2734A301E06B3AAB9925BBA9AB682B68A3B300443B1F271B1DAB3C2BAC9E5D7AE",
+    "classInfo": "7993038530/188530139"
+  },
+  {
+    "id": "46956288446",
+    "slug": "cerberus",
+    "team": "t",
+    "type": "Galil AR",
+    "finish": "Cerberus",
+    "exterior": "Field-Tested",
+    "wear": "0.363044321537017822",
+    "pattern": "825",
+    "details": [],
+    "certificate": "30208E83F0C69E31283D10CB321834003408C2F1D7C53370893658314027CF7094BC",
+    "classInfo": "7993038465/519977179",
+    "acquired": "2024-01-19"
+  },
+  {
+    "id": "28873761340",
+    "slug": "eco-chief",
+    "team": "t",
+    "variant": "Mister Chief ×4",
+    "type": "Galil AR",
+    "finish": "Eco",
+    "exterior": "Field-Tested",
+    "wear": "0.207410380244255066",
+    "pattern": "574",
+    "details": [
+      {
+        "label": "Sticker: Mister Chief",
+        "count": 4,
+        "icon": "eco-chief-0.png"
+      }
+    ],
+    "certificate": "B1A10D753B79DAA9BC911DB299B481B58952776043B2F10FB5D3B4B9B1A10D92D3B4B9B0A10D92D3B4B9B3A10D92D3B4B9B2A10D92D998C1B98753C88F",
+    "classInfo": "7993038650/6276382092",
+    "acquired": "2022-11-26"
+  },
+  {
+    "id": "28514064887",
+    "slug": "jungle",
+    "team": "ct",
+    "type": "Five-SeveN",
+    "finish": "Jungle",
+    "exterior": "Minimal Wear",
+    "wear": "0.0819387659430503845",
+    "pattern": "201",
+    "details": [],
+    "certificate": "5D4DAAEE95C137455E7DCA5C755C6D5965DEC2C2B05E1D945C35682D5D2468523E",
+    "classInfo": "188530281/0",
+    "acquired": "2023-02-03"
+  },
+  {
+    "id": "27216012641",
+    "slug": "toy-soldier",
+    "team": "both",
+    "type": "Nova",
+    "finish": "Toy Soldier",
+    "exterior": "Battle-Scarred",
+    "wear": "0.991295814514160156",
+    "pattern": "780",
+    "details": [],
+    "certificate": "1101F0DBDCA074093231DD143915211529819AE6EA12519D1779106119C377B65D",
+    "classInfo": "7993043539/188530139",
+    "acquired": "2022-09-23"
+  },
+  {
+    "id": "51829090826",
+    "slug": "verdant",
+    "team": "both",
+    "variant": "Pattern 979",
+    "type": "Souvenir P90",
+    "finish": "Verdant Growth",
+    "exterior": "Factory New",
+    "wear": "0.0510170385241508484",
+    "pattern": "979",
+    "details": [],
+    "certificate": "EBFB613F6F612AEAF3F8CB57EDC3E9DBE7D355052801E8AB38EC8374E99BE33C214CEA",
+    "classInfo": "7993038607/6276419700",
+    "acquired": "2026-05-22"
   }
 ];

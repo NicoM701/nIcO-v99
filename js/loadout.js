@@ -97,7 +97,7 @@ export function initLoadout(root) {
         quantity.textContent = count + '×';
         row.append(quantity);
       }
-      row.append(label);
+      row.append(item.details.length >= 4 ? label.replace(/^Sticker: /, '') : label);
       if (item.charmTemplate && label.startsWith('Charm:')) {
         const seed = document.createElement('small');
         seed.textContent = '#' + item.charmTemplate;
@@ -128,7 +128,7 @@ export function initLoadout(root) {
       thumb.src = '/assets/loadout/' + item.slug + '.jpg';
       const name = document.createElement('span');
       const type = document.createElement('small');
-      type.textContent = item.variant ? item.type + ' · ' + item.finish : item.type;
+      type.textContent = item.variant ? item.type.replace(/^Souvenir /, '') + ' · ' + item.finish : item.type;
       name.append(type, item.variant || item.finish);
       const frame = document.createElement('div');
       frame.className = 'thumb-frame';

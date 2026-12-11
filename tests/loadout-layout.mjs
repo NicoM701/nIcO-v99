@@ -36,6 +36,10 @@ async function check(width, height, touch = false) {
   await page.addStyleTag({ content: '.craft-name { font-family: Verdana, sans-serif; }' });
   const first = await next.boundingBox();
   assert.equal(await page.locator('.story, .years').count(), 0);
+  const controlNames = await page.locator('.collection button:visible').evaluateAll(buttons =>
+    buttons.map(button => button.getAttribute('aria-label') || button.innerText.trim()));
+  assert.ok(controlNames.every(Boolean));
+  assert.equal(new Set(controlNames).size, controlNames.length, 'Give same-finish crafts distinct names');
   const x = first.x + first.width / 2;
   const y = first.y + first.height / 2;
   const stage = await page.locator('.craft').boundingBox();
@@ -56,9 +60,15 @@ async function check(width, height, touch = false) {
   await strip.locator('[data-slug=glock]').click();
   assert.ok(await page.locator('.craft-image.back.green-gem').isVisible());
   assert.ok(await page.locator('[data-slug=glock] .green-gem').isVisible());
-  await page.locator('.full-render').click();
-  assert.ok(await page.locator('dialog[open] .render-sheet.green-gem').isVisible());
+  const trigger = page.getByRole('button', { name: 'Open full-size render', exact: true });
+  await trigger.press('Enter');
+  const dialog = page.getByRole('dialog', { name: 'Both sides of the craft' });
+  assert.ok(await dialog.locator('.render-sheet.green-gem').isVisible());
   await page.keyboard.press('Escape');
+  assert.ok(await trigger.evaluate(button => button === document.activeElement));
+  await page.getByRole('button', { name: 'Open full-size render of both sides' }).press('Space');
+  await dialog.getByRole('button', { name: 'Close full render' }).click();
+  assert.ok(await dialog.isHidden());
   await next.click();
   assert.equal(await page.locator('.craft-image.green-gem').count(), 0);
   await page.locator('.expand-grid').click();
