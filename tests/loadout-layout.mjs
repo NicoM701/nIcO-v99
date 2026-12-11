@@ -9,7 +9,7 @@ const failures = [];
 
 async function check(width, height, touch = false) {
   const page = await browser.newPage({
-    viewport: { width, height }, hasTouch: touch, isMobile: touch, reducedMotion: 'reduce',
+    viewport: { width, height }, hasTouch: touch, isMobile: touch,
   });
   page.on('pageerror', error => failures.push(error.message));
   page.setDefaultTimeout(5000);
@@ -22,7 +22,13 @@ async function check(width, height, touch = false) {
     return route.fulfill({ path: fileURLToPath(new URL('..' + path, import.meta.url)) });
   });
 
-  await page.goto(origin + '/loadout');
+  if (touch) {
+    await page.goto(origin);
+    await page.locator('.nav-toggle').tap();
+    await page.locator('.nav-link[href="/loadout"]').tap();
+  } else {
+    await page.goto(origin + '/loadout');
+  }
   const next = page.locator('[data-step="1"]');
   const strip = page.locator('.craft-strip');
   await strip.locator('button').first().waitFor();
@@ -56,6 +62,9 @@ async function check(width, height, touch = false) {
   assert.equal(await page.locator('.loadout-link').count(), 0);
   if (width >= 1000) {
     await page.locator('.hero-affiliate-card').first().waitFor();
+    await page.evaluate(() => Promise.all(document.getAnimations()
+      .filter(animation => animation.animationName === 'fadeInUp')
+      .map(animation => animation.finished)));
     const left = await page.locator('.hero-left').boundingBox();
     const right = await page.locator('.hero-right').boundingBox();
     assert.equal(left.y, right.y);

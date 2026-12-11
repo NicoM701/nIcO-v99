@@ -1915,6 +1915,7 @@ video {
     box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
     transform: translateY(-8px);
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
   }
@@ -1928,6 +1929,7 @@ video {
   .nav-inner.nav-open .nav-links {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     transform: translateY(0);
   }
 
