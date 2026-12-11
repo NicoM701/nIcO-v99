@@ -424,6 +424,7 @@
 
 @media (max-width: 340px) {
   .collection { padding-inline: 10px; }
+  .craft-details { min-height: 120px; }
   .craft-step { gap: 0; }
   .position { width: 46px; }
   .teams button { padding-inline: 11px; }

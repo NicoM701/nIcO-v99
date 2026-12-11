@@ -1214,5 +1214,308 @@ export const crafts = [
     "certificate": "EBFB613F6F612AEAF3F8CB57EDC3E9DBE7D355052801E8AB38EC8374E99BE33C214CEA",
     "classInfo": "7993038607/6276419700",
     "acquired": "2026-05-22"
+  },
+  {
+    "id": "50253894599",
+    "slug": "jungle-cz-a",
+    "team": "both",
+    "variant": "Pattern 810",
+    "type": "CZ75-Auto",
+    "finish": "Jungle Dashed",
+    "exterior": "Factory New",
+    "wear": "0.0697189271450042725",
+    "pattern": "810",
+    "details": [],
+    "certificate": "C5D50262335F7EC4DDFAE556C4EDC4F5C1FD09547E29C6856FC3ADC4B5D23181EAC5",
+    "classInfo": "7993045981/519977179",
+    "acquired": "2026-03-11"
+  },
+  {
+    "id": "50253893223",
+    "slug": "jungle-cz-b",
+    "team": "both",
+    "variant": "Pattern 306",
+    "type": "CZ75-Auto",
+    "finish": "Jungle Dashed",
+    "exterior": "Factory New",
+    "wear": "0.0655242800712585449",
+    "pattern": "306",
+    "details": [],
+    "certificate": "DECE3942284465DFC6E1FE4DDFF6DFEEDAE6463D4632DD9E6CDCB656DFAEC9EFB7D7FD",
+    "classInfo": "7993045981/519977179",
+    "acquired": "2026-03-11"
+  },
+  {
+    "id": "50253862320",
+    "slug": "army-sheen",
+    "team": "both",
+    "type": "CZ75-Auto",
+    "finish": "Army Sheen",
+    "exterior": "Factory New",
+    "wear": "0.00868057738989591599",
+    "pattern": "860",
+    "details": [],
+    "certificate": "8D9D3D267917368C95B2AD278FA58CBD89B5767C356D8ECD518BE5018CFD95E866E1CC",
+    "classInfo": "7993044315/302028390",
+    "acquired": "2026-03-11"
+  },
+  {
+    "id": "31209485941",
+    "slug": "spring-twilly",
+    "team": "both",
+    "type": "SSG 08",
+    "finish": "Spring Twilly",
+    "exterior": "Factory New",
+    "wear": "0.0442092679440975189",
+    "pattern": "987",
+    "details": [
+      {
+        "label": "Sticker: My Little Friend",
+        "count": 4,
+        "icon": "spring-twilly-0.png"
+      }
+    ],
+    "certificate": "3929CCD5D2984D2111199D31113A093D01FE90EDD03A79E23E5B3C313929BE3B5B3C313829BE3B5B3C313B29BE3B5B3C313A29BE3B5138492E1AB10C96",
+    "classInfo": "7993035537/6278764794",
+    "acquired": "2023-03-14"
+  },
+  {
+    "id": "53880117855",
+    "slug": "first-class",
+    "team": "t",
+    "type": "Sawed-Off",
+    "finish": "First Class",
+    "exterior": "Minimal Wear",
+    "wear": "0.13388437032699585",
+    "pattern": "709",
+    "details": [
+      {
+        "label": "Sticker: Hello FAMAS",
+        "count": 1,
+        "icon": "first-class-0.png"
+      },
+      {
+        "label": "Sticker: Hello SG 553",
+        "count": 1,
+        "icon": "first-class-1.png"
+      }
+    ],
+    "certificate": "4B5B94FFCE97834A53566B924963487B4F73B7FAEFBB480B8E4E294E434A5BF86F294E43495B886F23FC493B4FD139017B",
+    "classInfo": "7993051286/6352518628",
+    "acquired": "2026-09-23"
+  },
+  {
+    "id": "44807669318",
+    "slug": "leafhopper",
+    "team": "both",
+    "type": "R8 Revolver",
+    "finish": "Leafhopper",
+    "exterior": "Factory New",
+    "wear": "0.0560994185507297516",
+    "pattern": "583",
+    "details": [],
+    "certificate": "0E1EC882F5FBA80F164E2E8304260C3E0A368F9F99E50D4EC90A660F7E168C2DC792",
+    "classInfo": "7993037013/302028390",
+    "acquired": "2025-06-27"
+  },
+  {
+    "id": "49977515639",
+    "slug": "palm",
+    "team": "ct",
+    "type": "FAMAS",
+    "finish": "Palm",
+    "exterior": "Field-Tested",
+    "wear": "0.191610157489776611",
+    "pattern": "478",
+    "details": [],
+    "certificate": "E0F0175C71775AE1F8EAC076EAC8E1D0E4D8140A7012E3A03EE3888F90F836BF6CFC",
+    "classInfo": "7993035600/302028390",
+    "acquired": "2026-02-27"
+  },
+  {
+    "id": "51830488078",
+    "slug": "jade-rio",
+    "team": "ct",
+    "variant": "Rio 2022",
+    "type": "Souvenir AUG",
+    "finish": "Carved Jade",
+    "exterior": "Factory New",
+    "wear": "0.0227705128490924835",
+    "pattern": "512",
+    "details": [
+      {
+        "label": "Sticker: IEM (Gold) | Rio 2022",
+        "count": 1,
+        "icon": "jade-rio-0.png"
+      },
+      {
+        "label": "Sticker: Ancient (Gold)",
+        "count": 1,
+        "icon": "jade-rio-1.png"
+      },
+      {
+        "label": "Sticker: 00 Nation (Gold) | Rio 2022",
+        "count": 1,
+        "icon": "jade-rio-2.png"
+      },
+      {
+        "label": "Sticker: IHC Esports (Gold) | Rio 2022",
+        "count": 1,
+        "icon": "jade-rio-3.png"
+      }
+    ],
+    "certificate": "F4E47A0C2D7E35F5ECFCD47DFCDCF7C4F8CC4E661E11F7B474F096E0FCF4E458DBE9F4F4F4F4D1F4F474CBD9F4F4F4F496E0FCF5E46DF9E9F4F4F4F4D1F4F474CBD9F4F4F4F496E0FCF6E478DBE9F4F4F4F4D1F4F474CBD9F4F4F4F496E0FCF7E454DBE9F4F4F4F4D1F4F474CBD9F4F4F4F49C75F684FCB13D1A42",
+    "classInfo": "7993040493/6276327747",
+    "acquired": "2026-05-22"
+  },
+  {
+    "id": "28421365810",
+    "slug": "jade-heroic",
+    "team": "ct",
+    "variant": "Heroic · Stockholm",
+    "type": "Souvenir AUG",
+    "finish": "Carved Jade",
+    "exterior": "Factory New",
+    "wear": "0.0234061181545257568",
+    "pattern": "135",
+    "details": [
+      {
+        "label": "Sticker: Ancient (Gold)",
+        "count": 1,
+        "icon": "jade-rio-1.png"
+      },
+      {
+        "label": "Sticker: PGL (Gold) | Stockholm 2021",
+        "count": 1,
+        "icon": "jade-heroic-1.png"
+      },
+      {
+        "label": "Sticker: Heroic (Gold) | Stockholm 2021",
+        "count": 1,
+        "icon": "jade-heroic-2.png"
+      },
+      {
+        "label": "Sticker: Natus Vincere (Gold) | Stockholm 2021",
+        "count": 1,
+        "icon": "carved-jade-0.png"
+      }
+    ],
+    "certificate": "6A7AD8AAC49A0372624AE36242695A6652DA96948F692AED6B087E626A7AF367776A6A6A6A4F6A6AEA55476A6A6A6A087E626B7AD74D776A6A6A6A4F6A6AEA55476A6A6A6A087E62687AFF4D776A6A6A6A4F6A6AEA55476A6A6A6A087E62697A8F4C776A6A6A6A4F6A6AEA55476A6A6A6A026B1A6277B31A65",
+    "classInfo": "7993040493/6276350326",
+    "acquired": "2023-01-27"
+  },
+  {
+    "id": "51829069842",
+    "slug": "verdant-alt",
+    "team": "both",
+    "variant": "Pattern 980",
+    "type": "Souvenir P90",
+    "finish": "Verdant Growth",
+    "exterior": "Field-Tested",
+    "wear": "0.202270343899726868",
+    "pattern": "980",
+    "details": [],
+    "certificate": "5B4BC9EBD8D19A5A43487BE75D73596B5763AEE4E7A9581B8F5C33F3592B5383351926",
+    "classInfo": "7993038711/6276299849",
+    "acquired": "2026-05-22"
+  },
+  {
+    "id": "51831181054",
+    "slug": "souvenir-ruins",
+    "team": "t",
+    "variant": "Shanghai 2024",
+    "type": "Souvenir SG 553",
+    "finish": "Lush Ruins",
+    "exterior": "Minimal Wear",
+    "wear": "0.141304254531860352",
+    "pattern": "435",
+    "details": [
+      {
+        "label": "Sticker: Perfect World (Gold) | Shanghai 2024",
+        "count": 1,
+        "icon": "souvenir-ruins-0.png"
+      },
+      {
+        "label": "Sticker: Ancient (Gold)",
+        "count": 1,
+        "icon": "jade-rio-1.png"
+      },
+      {
+        "label": "Sticker: MIBR (Gold) | Shanghai 2024",
+        "count": 1,
+        "icon": "souvenir-ruins-2.png"
+      },
+      {
+        "label": "Sticker: The MongolZ (Gold) | Shanghai 2024",
+        "count": 1,
+        "icon": "souvenir-ruins-3.png"
+      }
+    ],
+    "certificate": "2636D8BBA2ADE7273E0106D8210E27162A1EB6C2E4D62566952544232E2636FD1844232E2536BF2B44232E2436991844232E273695184E17562ED39B2CF6",
+    "classInfo": "7993036039/6418451851",
+    "acquired": "2026-05-22"
+  },
+  {
+    "id": "51831166585",
+    "slug": "anolis",
+    "team": "both",
+    "type": "Souvenir PP-Bizon",
+    "finish": "Anolis",
+    "exterior": "Field-Tested",
+    "wear": "0.335149437189102173",
+    "pattern": "600",
+    "details": [
+      {
+        "label": "Sticker: Ninjas in Pyjamas (Gold) | Stockholm 2021",
+        "count": 1,
+        "icon": "anolis-0.png"
+      },
+      {
+        "label": "Sticker: G2 Esports (Gold) | Stockholm 2021",
+        "count": 1,
+        "icon": "anolis-1.png"
+      },
+      {
+        "label": "Sticker: PGL (Gold) | Stockholm 2021",
+        "count": 1,
+        "icon": "jade-heroic-1.png"
+      },
+      {
+        "label": "Sticker: Mirage (Gold)",
+        "count": 1,
+        "icon": "anolis-3.png"
+      }
+    ],
+    "certificate": "9E8E67321D155F9F8684BE2398B69FAE92A62B2F306B9DDE469AFC8A969E8E43B8839E9E9E9EBB9E9E1EA1B39E9E9E9EFC8A969F8E6BB8839E9E9E9EBB9E9E1EA1B39E9E9E9EFC8A969C8E23B9839E9E9E9EBB9E9E1EA1B39E9E9E9EFC8A969D8E0293839E9E9E9EBB9E9E1EA1B39E9E9E9EF62A9FEE96D2E9054C",
+    "classInfo": "7993036224/6276307517",
+    "acquired": "2026-05-22"
+  },
+  {
+    "id": "44807649457",
+    "slug": "commando",
+    "team": "ct",
+    "type": "AUG",
+    "finish": "Commando Company",
+    "exterior": "Factory New",
+    "wear": "0.0047980770468711853",
+    "pattern": "520",
+    "details": [],
+    "certificate": "A3B312525A5605A2BBAB833FA98BA293A79B0C51577FA0E32BA7CBA2D3BBC9F1623F",
+    "classInfo": "7993036104/302028390",
+    "acquired": "2025-06-27"
+  },
+  {
+    "id": "49281201279",
+    "slug": "twin-turbo",
+    "team": "both",
+    "type": "Dual Berettas",
+    "finish": "Twin Turbo",
+    "exterior": "Factory New",
+    "wear": "0.0676809772849082947",
+    "pattern": "494",
+    "details": [],
+    "certificate": "BFAF4057327408BEA7BD9F54BA97BA8FBB876C071553BCFF51BCD7FECFBB763525A3",
+    "classInfo": "7993038942/480085569",
+    "acquired": "2025-12-25"
   }
 ];
