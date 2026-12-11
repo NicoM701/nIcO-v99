@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { crafts } from '../js/crafts.js';
-import { fetchSteam, matchCrafts, readHours } from '../api/steam.js';
+import { fetchSteam, matchCrafts, matchShowcase, readHours } from '../api/steam.js';
 
 const game = (id, hours) => `<mostPlayedGame>
   <gameLink><![CDATA[https://steamcommunity.com/app/${id}]]></gameLink>
@@ -40,6 +40,21 @@ test('one upstream failure does not hide the other Steam result', async () => {
   assert.deepEqual(result, { hours: 3682, items: null });
   const offline = await fetchSteam(async () => { throw new Error('offline'); });
   assert.deepEqual(offline, { hours: null, items: null });
+});
+
+test('a public showcase match cannot be mistaken for certificate verification', async () => {
+  const [a, b] = crafts;
+  const slot = (id, info) => `<div data-economy-item="classinfo/730/${info}">
+    <a href="https://steamcommunity.com/id/nIcOv99/inventory/#730_2_${id}">`;
+  const html = slot(a.id, a.classInfo) + slot(b.id, '123/456') + slot('999', a.classInfo);
+  const items = { [a.slug]: 'featured', [b.slug]: 'changed' };
+  assert.deepEqual(matchShowcase(html), items);
+  assert.equal(matchShowcase('private'), null);
+  const response = await fetchSteam(async url => {
+    if (url.includes('/inventory/')) return new Response(null, { status: 429 });
+    return new Response(url.includes('xml=1') ? game(730, '3682') : html);
+  });
+  assert.deepEqual(response, { hours: 3682, items });
 });
 
 test('each selected craft has a distinct inspect link and local two-sided render', async () => {

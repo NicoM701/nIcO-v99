@@ -35,6 +35,7 @@ export function initLoadout(root) {
   function showStatus() {
     const state = matches?.[active.slug];
     status.textContent = state === 'matched' ? 'Matched to my Steam inventory'
+      : state === 'featured' ? 'In my Steam showcase · saved render'
       : state === 'changed' ? 'Saved craft · the current item has changed'
       : 'Saved craft · 11 Dec 2026';
   }

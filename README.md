@@ -25,7 +25,9 @@ The CT and T filters describe which side can use a finish, not equipped slots.
 
 `/api/steam` reads v99's public profile and inventory with a one-hour CDN cache.
 It exposes only the account's CS2 hours and a match status for each selected
-certificate. If CS2 drops out of the public profile's recent games, the page
+certificate. When Steam withholds the inventory, a matching asset, class and
+instance on the public profile is labeled as featured, not certificate-verified.
+If CS2 drops out of the public profile's recent games, the page
 shows the start year instead of an estimated hour count. A missing or changed
 item is shown as a saved craft. To change the selection, update the certificate,
 float, pattern and details together with a fresh render and icons in

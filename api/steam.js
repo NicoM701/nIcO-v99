@@ -2,6 +2,7 @@ import { crafts } from '../js/crafts.js';
 
 const account = '76561199070271898';
 const profileURL = 'https://steamcommunity.com/profiles/' + account + '/?xml=1&l=english';
+const showcaseURL = 'https://steamcommunity.com/profiles/' + account + '/?l=english';
 const inventoryURL = 'https://steamcommunity.com/inventory/' + account + '/730/2?l=english&count=2000';
 
 export function readHours(xml) {
@@ -22,20 +23,32 @@ export function matchCrafts(inventory) {
     const current = item?.asset_properties?.find(p => p.propertyid === 6)?.string_value;
     if (current === certificate) results[slug] = 'matched';
     else if (current) results[slug] = 'changed';
-    // Missing public entries do not necessarily mean the item was sold.
   }
-  return results;
+  return Object.keys(results).length ? results : null;
+}
+
+// Public showcase entries prove the asset is featured, not its exact certificate.
+export function matchShowcase(html) {
+  const slots = html.matchAll(/data-economy-item="classinfo\/730\/(\d+\/\d+)">\s*<a href="https:\/\/steamcommunity\.com\/(?:id|profiles)\/[^/"]+\/inventory\/#730_2_(\d+)"/g);
+  const featured = new Map(Array.from(slots, ([, info, id]) => [id, info]));
+  const results = {};
+  for (const { id, slug, classInfo } of crafts) {
+    if (featured.get(id) === classInfo) results[slug] = 'featured';
+    else if (featured.has(id)) results[slug] = 'changed';
+  }
+  return Object.keys(results).length ? results : null;
 }
 
 export async function fetchSteam(request = fetch) {
   async function get(url) {
-    const response = await request(url, { signal: AbortSignal.timeout(5000) });
+    const response = await request(url, { signal: AbortSignal.timeout(3200) });
     if (!response.ok) throw new Error('Steam unavailable');
     return response;
   }
   const [hours, items] = await Promise.all([
     get(profileURL).then(r => r.text()).then(readHours).catch(() => null),
-    get(inventoryURL).then(r => r.json()).then(matchCrafts).catch(() => null),
+    get(inventoryURL).then(r => r.json()).then(matchCrafts).catch(() => null)
+      .then(items => items ?? get(showcaseURL).then(r => r.text()).then(matchShowcase).catch(() => null)),
   ]);
   return { hours, items };
 }
