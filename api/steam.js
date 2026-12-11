@@ -15,6 +15,13 @@ export function readHours(xml) {
   return Number.isSafeInteger(value) ? value : null;
 }
 
+function profileHours(html) {
+  const record = html.match(/<div class="game_info_details">\s*([\d,]+)(?:\.\d+)? hrs on record<br>\s*[^<]*<\/div>\s*<div class="game_name"><a [^>]*href="https:\/\/steamcommunity\.com\/app\/730\/?"/);
+  if (!record || !/^(?:\d{1,3}(?:,\d{3})+|\d+)$/.test(record[1])) return null;
+  const hours = Number(record[1].replaceAll(',', ''));
+  return Number.isSafeInteger(hours) ? hours : null;
+}
+
 export function matchCrafts(inventory) {
   if (!inventory?.success || !Array.isArray(inventory.asset_properties)) return null;
   const results = {};
@@ -47,10 +54,11 @@ export async function fetchSteam(request = fetch) {
   }
   const [hours, items] = await Promise.all([
     get(profileURL).then(r => r.text()).then(readHours).catch(() => null),
-    get(inventoryURL).then(r => r.json()).then(matchCrafts).catch(() => null)
-      .then(items => items ?? get(showcaseURL).then(r => r.text()).then(matchShowcase).catch(() => null)),
+    get(inventoryURL).then(r => r.json()).then(matchCrafts).catch(() => null),
   ]);
-  return { hours, items };
+  if (hours !== null && items) return { hours, items };
+  const profile = await get(showcaseURL).then(r => r.text()).catch(() => '');
+  return { hours: hours ?? profileHours(profile), items: items ?? matchShowcase(profile) };
 }
 
 export default async function handler(req, res) {

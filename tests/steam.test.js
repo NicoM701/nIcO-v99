@@ -42,6 +42,15 @@ test('one upstream failure does not hide the other Steam result', async () => {
   assert.deepEqual(offline, { hours: null, items: null });
 });
 
+test('public profile hours are taken only from the CS2 row when XML fails', async () => {
+  const row = (id, hours) => '<div class="game_info_details">' + hours + ' hrs on record<br>last played today</div>' +
+    '<div class="game_name"><a class="whiteLink" href="https://steamcommunity.com/app/' + id + '">Game</a></div>';
+  const query = html => fetchSteam(async url => url.endsWith('/?l=english')
+    ? new Response(html) : new Response(null, { status: 503 }));
+  assert.equal((await query(row(7300, '800'))).hours, null);
+  assert.equal((await query(row(745, '700') + row(730, '3,682.5'))).hours, 3682);
+});
+
 test('a public showcase match cannot be mistaken for certificate verification', async () => {
   const [a, b] = crafts;
   const slot = (id, info) => `<div data-economy-item="classinfo/730/${info}">
