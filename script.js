@@ -11,9 +11,11 @@ import {
 } from './js/config.js';
 import { renderKeyboard, stopKeyboardTooltips } from './js/keyboard.js';
 import { shouldSkipStaleRender } from './js/lifecycle.js';
+import { initLoadout, updateSteam } from './js/loadout.js';
 
 const CS_START_DATE_UTC = Date.UTC(2014, 11, 22, 15, 44, 9);
 const ROUTE_CACHE_TTL_MS = 30000;
+const tiltEnabled = window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
 
 let csElapsedInterval = null;
 let activeNavigationController = null;
@@ -82,7 +84,7 @@ function handleNavigationMenuClick(event) {
 }
 
 function handleNavigationMenuKeydown(event) {
-  if (event.key === 'Escape') {
+  if (event.key === 'Escape' && document.querySelector('.nav-inner.nav-open')) {
     closeNavigationMenu();
     document.querySelector('.nav-toggle')?.focus();
   }
@@ -243,6 +245,9 @@ function handleRoute() {
 
   if (path === '/' || path.endsWith('index.html')) {
     initHome(generation);
+    updateSteam(document.getElementById('swappable-content'));
+  } else if (path.includes('loadout')) {
+    initLoadout(document.getElementById('swappable-content'));
   } else if (path.includes('settings')) {
     initSettings(generation);
   } else if (path.includes('faq')) {
@@ -325,6 +330,17 @@ async function initSettings(generation) {
 
   if (kbWrap && v && v.__binds) {
     renderKeyboard(kbWrap, v);
+    const jump = document.querySelector('.bind-jump');
+    const heading = document.getElementById('keybinds');
+    if (jump && heading) {
+      jump.hidden = false;
+      jump.addEventListener('click', () => {
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView();
+      });
+    }
+  } else if (kbWrap) {
+    kbWrap.textContent = 'Could not load keybinds.';
   }
 
   const indicator = document.getElementById('scrollIndicator');
@@ -396,6 +412,7 @@ function formatElapsed(ms) {
 }
 
 function handleGlobalTilt(e) {
+  if (!tiltEnabled.matches) return;
   const container = document.getElementById('tiltContainer');
   const card = document.getElementById('profileCard');
   const glow = document.getElementById('cardGlow');
@@ -508,7 +525,7 @@ function renderSettings(grid, settings) {
 
     if (items.__sharecode) {
       const row = document.createElement('div');
-      row.className = 'setting-row';
+      row.className = 'setting-row share-code-row';
       const labelEl = document.createElement('span');
       labelEl.className = 'setting-label';
       labelEl.textContent = 'Share Code';

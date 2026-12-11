@@ -14,6 +14,23 @@ Personal gaming hub & config viewer for **nIcO v99**.
 
 ## 🛠️ Configuration
 
+### Green Loadout
+
+`/loadout` displays a curated set of public Steam items. Each entry in
+`js/crafts.js` pairs an asset ID and inspect certificate with one original
+1600 × 1344 JPG from [SteamInventory.gg](https://steaminventory.gg/tools/screenshot).
+The gallery frames the two sides with CSS. The full card is available through
+“Full render”. Sticker and charm icons come from Steam's item descriptions.
+The CT and T filters describe which side can use a finish, not equipped slots.
+
+`/api/steam` reads v99's public profile and inventory with a one-hour CDN cache.
+It exposes only the account's CS2 hours and a match status for each selected
+certificate. If CS2 drops out of the public profile's recent games, the page
+shows the start year instead of an estimated hour count. A missing or changed
+item is shown as a saved craft. To change the selection, update the certificate,
+float, pattern and details together with a fresh render and icons in
+`assets/loadout/`. Use a new image filename for a changed craft.
+
 The website is powered by the `config.cfg` file.
 
 - **Update Settings**: Replace `config.cfg` with your latest CS2 config file.

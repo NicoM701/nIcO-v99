@@ -1,0 +1,320 @@
+.steam-hours {
+  margin-top: 5px;
+  color: var(--purple-200);
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.loadout-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px;
+  color: var(--text-primary);
+  background: linear-gradient(110deg, #211033, #101c20);
+  border: 1px solid var(--border-card);
+  border-radius: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.loadout-link span:last-child {
+  font-size: .83rem;
+  font-weight: 500;
+  color: #92efbd;
+}
+
+.loadout-link:hover { border-color: var(--purple-400); }
+
+.collection {
+  --mint: #92efbd;
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  padding: 96px 32px 0;
+  margin: auto;
+}
+
+.collection button, .collection a {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.collection button {
+  background: transparent;
+  border: 0;
+}
+
+.collection :focus-visible {
+  outline: 2px solid var(--purple-200);
+  outline-offset: 3px;
+}
+
+.collection-heading, .teams, .craft-index, .craft-step, .craft-tools,
+.craft-source, .years, .craft-values, .craft-actions, .craft-details li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.collection-heading, .craft-index, .craft-source, .years {
+  justify-content: space-between;
+}
+
+.collection-heading { margin-bottom: 20px; }
+
+.collection h1 {
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: -.055em;
+  color: var(--mint);
+}
+
+.collection h1 span { color: var(--purple-100); }
+
+.teams {
+  gap: 3px;
+  padding: 3px;
+  border-radius: 12px;
+  border: 1px solid var(--border-card);
+  background: var(--bg-card);
+}
+
+.teams button, .craft-tools a, .craft-tools button, .craft-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  font-size: .82rem;
+  font-weight: 600;
+  min-height: 40px;
+  border-radius: 9px;
+  color: var(--purple-200);
+}
+
+.teams button[aria-pressed=true] {
+  background: #422261;
+  color: white;
+}
+
+.craft {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 35%);
+  align-items: stretch;
+  border: 1px solid var(--border-card);
+  border-radius: 20px;
+  background: linear-gradient(115deg, #100e1a 42%, #231435);
+}
+
+.craft-art {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  border-radius: 20px 0 0 20px;
+  background: radial-gradient(ellipse at 38% 36%, #18342d, #101218 74%);
+  overflow: hidden;
+}
+
+.craft-image {
+  position: relative;
+  display: block;
+  margin: auto 0;
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  touch-action: pan-y pinch-zoom;
+}
+
+.craft-image:focus-visible { outline-offset: -4px; }
+.craft-image img {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(transparent, black 8%, black 92%, transparent);
+}
+
+/* Frame each side of the original 1600 × 1344 render. The full card is linked. */
+.craft-image img, .craft-strip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 17.5%;
+}
+
+.craft-image.back img { object-position: 50% 84.5%; }
+
+.craft-tools {
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 0 12px;
+}
+
+.craft-tools button, .craft-tools a { color: #c9c6d6; }
+.craft-tools button, .craft-tools a:hover, .craft-step button:hover, .teams button:hover {
+  background-color: #ffffff0f;
+}
+
+.craft-info {
+  align-self: center;
+  padding: clamp(20px, 2.3vw, 32px);
+  min-width: 0;
+}
+
+.craft-type, .craft-values dt {
+  font-size: .72rem;
+  color: var(--purple-200);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+.craft-name {
+  font-size: clamp(1.55rem, 2.6vw, 2.2rem);
+  line-height: 1.09;
+  letter-spacing: -.04em;
+  margin: 6px 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.craft-wear { color: var(--mint); font-size: .88rem; }
+.craft-values {
+  gap: 24px;
+  margin-top: 16px;
+  border-top: 1px solid var(--border-card);
+  padding: 14px 0 8px;
+}
+
+.craft-values dd {
+  font: 500 .86rem/1.7 ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.craft-details {
+  display: grid;
+  align-content: center;
+  min-height: 68px;
+  list-style: none;
+}
+.craft-details:empty::before {
+  content: 'No stickers or charms';
+  color: var(--text-secondary);
+  font-size: .82rem;
+}
+.craft-details li { font-size: .82rem; gap: 7px; }
+.craft-details img { width: 44px; height: 34px; object-fit: contain; }
+.craft-actions { margin-top: 16px; }
+.craft-actions .inspect { background: var(--purple-600); color: white; }
+.craft-actions .inspect:hover { background: var(--purple-500); }
+.craft-actions .inventory { padding: 0 4px; }
+
+.craft-index { margin: 20px 0 10px; }
+.craft-index strong { font-size: .95rem; }
+.craft-step, .craft-source { color: #b7adca; font-size: .8rem; }
+.craft-step span { font-variant-numeric: tabular-nums; min-width: 36px; text-align: center; }
+.craft-step button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border-card);
+  font-size: 1.2rem;
+  color: var(--purple-200);
+}
+
+.craft-strip {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.craft-strip button {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  background: #13161e;
+  min-height: 48px;
+  aspect-ratio: 1.83;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.craft-strip img { height: auto; aspect-ratio: 3; }
+.craft-strip button:hover { border-color: var(--purple-300); }
+.craft-strip button[aria-pressed=true] { border-color: var(--mint); background: #122a26; }
+.craft-source { margin-top: 10px; font-size: .73rem; flex-wrap: wrap; gap: 2px 12px; }
+.craft-source a:hover, .inventory:hover, .story a { color: var(--purple-200); text-decoration: underline; }
+
+.story { max-width: 720px; margin: 30px auto 0; }
+.years { position: relative; }
+.years::before {
+  content: '';
+  position: absolute;
+  height: 1px;
+  background: #453159;
+  inset: auto 9% 12px;
+}
+
+.years button {
+  position: relative;
+  width: 18%;
+  color: var(--text-secondary);
+  font-size: .88rem;
+  font-weight: 600;
+  padding: 8px 0;
+}
+
+.years button::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  display: block;
+  margin: 12px auto 0;
+  border-radius: 50%;
+  background: #78638d;
+}
+
+.years button[aria-pressed=true], .years button:hover { color: var(--text-primary); }
+.years button[aria-pressed=true]::after { background: var(--mint); box-shadow: 0 0 0 5px #92efbd22; }
+.chapters { text-align: center; margin: 20px auto 0; max-width: 560px; }
+.chapters h2 { font-size: 1.13rem; color: var(--purple-100); margin-bottom: 6px; }
+.chapters p { font-size: .92rem; color: #bbb2cc; }
+
+@media (min-width: 861px) and (max-width: 1199px) {
+  .craft-name { font-size: 1.55rem; }
+}
+
+@media (max-width: 860px) {
+  .collection { padding: 80px 16px 0; }
+  .craft { grid-template-columns: minmax(0, 1fr); }
+  .craft-art { border-radius: 20px 20px 0 0; padding-top: 10px; }
+  .craft-info { padding: 18px; }
+  .craft-name { font-size: clamp(1.35rem, 5.6vw, 1.8rem); }
+  .craft-values { margin-top: 10px; padding-top: 10px; }
+  .craft-actions { margin-top: 10px; }
+  .craft-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .craft-strip button { max-height: 86px; }
+  .craft-tools button, .craft-tools a, .craft-actions a, .teams button { min-height: 44px; }
+  .craft-tools { padding: 2px 0 6px; }
+  .craft-index { margin-top: 10px; }
+  .craft-step button { width: 44px; height: 44px; }
+  .story { margin-top: 18px; }
+  .loadout-link { padding: 12px 16px; }
+  .steam-hours { font-size: .75rem; }
+}
+
+@media (max-width: 480px) {
+  .collection-heading { flex-wrap: wrap; margin-bottom: 12px; gap: 8px; }
+  .collection h1 { font-size: clamp(1.25rem, 5.6vw, 1.6rem); }
+  .teams button { min-width: 42px; padding: 0 8px; }
+  .craft-values dd { font-size: .78rem; }
+  .craft-values { gap: 14px; justify-content: space-between; }
+  .craft-info { padding: 15px; }
+  .craft-details li { font-size: .78rem; }
+  .craft-actions { gap: 6px; }
+  .craft-strip button { aspect-ratio: auto; }
+  .craft-source { font-size: .7rem; }
+}

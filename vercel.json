@@ -4,6 +4,7 @@
   "outputDirectory": ".",
   "cleanUrls": true,
   "rewrites": [
+    { "source": "/loadout", "destination": "/loadout.html" },
     { "source": "/settings", "destination": "/settings.html" },
     { "source": "/faq", "destination": "/faq.html" }
   ],

@@ -20,6 +20,51 @@ export function stopKeyboardTooltips() {
   }
 }
 
+function createBindList(bindings) {
+  const panel = document.createElement('div');
+  panel.className = 'bind-list';
+  panel.innerHTML = `
+    <input type="search" aria-label="Search by key or action" placeholder="Search by key or action" spellcheck="false">
+    <p role="status"></p>
+    <ul></ul>`;
+  const input = panel.querySelector('input');
+  const status = panel.querySelector('[role="status"]');
+  const list = panel.querySelector('ul');
+  const rows = bindings.map(({ id, label, title, detail }) => {
+    const row = document.createElement('li');
+    const key = document.createElement('kbd');
+    key.textContent = label;
+    const action = document.createElement('span');
+    action.textContent = title;
+    if (detail) {
+      const note = document.createElement('small');
+      note.textContent = detail;
+      action.appendChild(note);
+    }
+    row.append(key, action);
+    list.appendChild(row);
+    return { row, key: label.toLowerCase(), text: [label, id, title, detail].join(' ').toLowerCase() };
+  });
+
+  function filter() {
+    const query = input.value.trim().toLowerCase();
+    const exactKey = query.length === 1 && rows.some(({ key }) => key === query);
+    let count = 0;
+    for (const { row, key, text } of rows) {
+      row.hidden = exactKey ? key !== query : !text.includes(query);
+      if (!row.hidden) count++;
+    }
+    status.textContent = count ? `${count} ${count === 1 ? 'binding' : 'bindings'}` : 'No matches. Try “Space” or “Jump”.';
+  }
+  input.addEventListener('input', () => {
+    filter();
+    // A sticky search field can be several screens below the first match.
+    if (panel.getBoundingClientRect().top < 72) panel.scrollIntoView({ behavior: 'instant' });
+  });
+  filter();
+  return panel;
+}
+
 export function renderKeyboard(container, config) {
   const aliases = config.__aliases || {};
   const bindMap = buildBindMap(config.__binds || []);
@@ -173,6 +218,18 @@ export function renderKeyboard(container, config) {
     });
   }
 
+  const bindings = [];
+  function bindKey(keyEl, { id, label }) {
+    const bound = bindMap[id];
+    if (!bound) return;
+    const action = getActionName(bound, aliases);
+    const content = getTooltipContent(id, action, bound, aliases);
+    keyEl.classList.add('kb-key--bound', `kb-key--${getBindCategory(action)}`);
+    attachTooltip(keyEl, id, content);
+    // The upper half of the ISO Enter key has no label.
+    if (label) bindings.push({ id, label: id.startsWith('kp_') ? 'Num ' + label : label, ...content });
+  }
+
   keys.forEach((key) => {
     const keyEl = document.createElement('div');
     keyEl.className = 'kb-key';
@@ -186,12 +243,7 @@ export function renderKeyboard(container, config) {
     if (key.id === 'escape') keyEl.classList.add('kb-key--accent');
     if (key.id === 'enter') enterKeys.push(keyEl);
 
-    const bound = bindMap[key.id];
-    if (bound) {
-      const actionText = getActionName(bound, aliases);
-      keyEl.classList.add('kb-key--bound', `kb-key--${getBindCategory(actionText)}`);
-      attachTooltip(keyEl, key.id, getTooltipContent(key.id, actionText, bound, aliases));
-    }
+    bindKey(keyEl, key);
     keyboard.appendChild(keyEl);
   });
 
@@ -215,12 +267,7 @@ export function renderKeyboard(container, config) {
     keyEl.style.position = 'relative';
     keyEl.style.width = '50px';
     keyEl.style.height = '40px';
-    const bound = bindMap[mk.id];
-    if (bound) {
-      const actionText = getActionName(bound, aliases);
-      keyEl.classList.add('kb-key--bound', `kb-key--${getBindCategory(actionText)}`);
-      attachTooltip(keyEl, mk.id, getTooltipContent(mk.id, actionText, bound, aliases));
-    }
+    bindKey(keyEl, mk);
     mouseGrid.appendChild(keyEl);
   });
   mouseSection.appendChild(mouseGrid);
@@ -236,8 +283,26 @@ export function renderKeyboard(container, config) {
     `<div class="kb-legend-item"><span class="kb-dot kb-dot--${c.cls}"></span>${c.label}</div>`
   ).join('');
 
-  container.innerHTML = '';
-  container.appendChild(keyboard);
-  container.appendChild(mouseSection);
-  container.appendChild(legend);
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'bind-toggle';
+  toggle.textContent = 'Show keyboard';
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-controls', 'keyboardLayout');
+  const layout = document.createElement('div');
+  layout.id = 'keyboardLayout';
+  layout.addEventListener('scroll', () => {
+    tooltip.style.display = 'none';
+    pinnedTooltipTarget = null;
+    enterKeys.forEach((el) => el.classList.remove('kb-key--hover'));
+  });
+  layout.innerHTML = '<p class="keyboard-hint">Hover over or tap highlighted keys to see their bindings</p>';
+  layout.append(keyboard, mouseSection, legend);
+  toggle.addEventListener('click', () => {
+    const expanded = container.classList.toggle('show-keyboard');
+    toggle.textContent = expanded ? 'Show list' : 'Show keyboard';
+    toggle.setAttribute('aria-expanded', String(expanded));
+  });
+  container.classList.remove('show-keyboard');
+  container.replaceChildren(toggle, createBindList(bindings), layout);
 }

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Green Loadout — nIcO v99</title>
+  <meta name="description" content="nIcO v99 — CS2 crafts, stickers, charms and the story of my green loadout" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Green Loadout — nIcO v99" />
+  <meta property="og:description" content="nIcO v99 — CS2 crafts, stickers, charms and the story of my green loadout" />
+  <meta property="og:image" content="https://nicov99.vercel.app/assets/loadout/jormungandr.jpg" />
+  <meta property="og:url" content="https://nicov99.vercel.app/loadout" />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="loadout.css" />
+
+</head>
+
+<body>
+  <!-- Background -->
+  <div class="bg-video-wrap">
+    <video class="bg-video" autoplay muted loop playsinline preload="metadata" poster="assets/bg/wavez-poster.jpg" aria-hidden="true">
+      <source src="assets/bg/wavez.mp4" type="video/mp4" />
+      <img src="assets/bg/wavez-poster.jpg" alt="" class="bg-video" />
+    </video>
+    <div class="bg-overlay"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="/" class="nav-left">
+        <img src="assets/img/profile.png" alt="Avatar" class="nav-avatar" />
+        <span class="nav-brand">nIcO v99</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"
+        aria-label="Open navigation menu">
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+      </button>
+      <div class="nav-links" id="primary-navigation">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/loadout" class="nav-link active">Loadout</a>
+        <a href="/settings" class="nav-link">Settings</a>
+        <a href="/faq" class="nav-link">FAQ</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="collection" id="swappable-content">
+    <div class="collection-heading">
+      <h1>Green <span>Loadout</span></h1>
+      <div class="teams" role="group" aria-label="Filter by side">
+        <button data-team="all" aria-pressed="true">All</button>
+        <button data-team="ct" aria-pressed="false">CT</button>
+        <button data-team="t" aria-pressed="false">T</button>
+      </div>
+    </div>
+
+    <section class="craft" aria-label="Featured craft">
+      <div class="craft-art">
+        <a class="craft-image" target="_blank" rel="noopener" aria-label="Open full-size render of both sides">
+          <img alt="" width="1600" height="1344" fetchpriority="high">
+        </a>
+        <div class="craft-tools">
+          <button class="flip" aria-pressed="false">View back</button>
+          <a class="full-render" target="_blank" rel="noopener">Full render ↗</a>
+        </div>
+      </div>
+      <div class="craft-info">
+        <div aria-live="polite" aria-atomic="true">
+          <p class="craft-type"></p>
+          <h2 class="craft-name"></h2>
+          <p class="craft-wear"></p>
+        </div>
+        <dl class="craft-values">
+          <div><dt>Float</dt><dd class="craft-float"></dd></div>
+          <div><dt>Pattern</dt><dd class="craft-pattern"></dd></div>
+        </dl>
+        <ul class="craft-details"></ul>
+        <div class="craft-actions">
+          <a class="inspect">Inspect in CS2 ↗</a>
+          <a class="inventory" target="_blank" rel="noopener noreferrer">Steam ↗</a>
+        </div>
+      </div>
+    </section>
+    <div class="craft-index">
+      <strong>My showcase</strong>
+      <div class="craft-step">
+        <button aria-label="Previous craft" data-step="-1">←</button>
+        <span class="position"></span>
+        <button aria-label="Next craft" data-step="1">→</button>
+      </div>
+    </div>
+    <div class="craft-strip" role="group" aria-label="Select a craft"></div>
+    <div class="craft-source">
+      <span class="sync-status"></span>
+      <a href="https://steaminventory.gg/tools/screenshot" target="_blank" rel="noopener noreferrer">Renders by SteamInventory.gg ↗</a>
+    </div>
+    <section class="story" aria-label="My Counter-Strike timeline">
+      <div class="years" role="group" aria-label="Choose a chapter">
+        <button aria-pressed="false">2014</button>
+        <button aria-pressed="false">2020</button>
+        <button aria-pressed="true">2022</button>
+        <button aria-pressed="false">Today</button>
+      </div>
+      <div class="chapters" aria-live="polite">
+        <article hidden>
+          <h2>22 December 2014 · My first game</h2>
+          <p>I started playing CS:GO at 15:44:09 GMT. That was years before I became nIcO v99.</p>
+        </article>
+        <article hidden>
+          <h2>The final version</h2>
+          <p>After losing access to nIcO v98, I created nIcO v99. This one’s staying.</p>
+        </article>
+        <article>
+          <h2>28 August 2022 · Why green?</h2>
+          <p>I was on Discord with friends, recording on Snapchat, when I unboxed an M9 Gamma Doppler Phase 3. That’s where my green loadout started.</p>
+        </article>
+        <article hidden>
+          <h2 data-hours>Playing CS since 2014</h2>
+          <p>These are my picks from <a href="https://steamcommunity.com/id/nIcOv99/" target="_blank" rel="noopener noreferrer">my Steam showcase</a>. The hours on v99 only cover this account.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span data-copyright-year>2025–2026</span> nIcO v99 — <a href="https://nicov99.vercel.app">nicov99.vercel.app</a></p>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+  <script src="viewer-stats.js"></script>
+</body>
+
+</html>
