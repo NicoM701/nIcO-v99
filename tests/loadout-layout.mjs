@@ -58,19 +58,37 @@ async function check(width, height, touch = false) {
   await page.locator('[data-side=back]').click();
   assert.ok(await page.locator('.craft-image.back').isVisible());
   await strip.locator('[data-slug=glock]').click();
-  assert.ok(await page.locator('.craft-image.back.green-gem').isVisible());
-  assert.ok(await page.locator('[data-slug=glock] .green-gem').isVisible());
+  const picture = page.locator('.craft-image.back[data-renderer="skinhub"] img');
+  assert.match(await picture.getAttribute('src'), /glock-back-v6\.webp$/);
+  assert.match(await strip.locator('[data-slug=glock] img').getAttribute('src'), /glock-front-v6\.webp$/);
+  assert.match(await page.locator('.craft-details img').getAttribute('src'), /12101-v6\.webp$/);
   const trigger = page.getByRole('button', { name: 'Open full-size render', exact: true });
   await trigger.press('Enter');
   const dialog = page.getByRole('dialog', { name: 'Both sides of the craft' });
-  assert.ok(await dialog.locator('.render-sheet.green-gem').isVisible());
+  const views = dialog.locator('.render-sheet > img');
+  assert.equal(await views.count(), 2);
+  assert.equal(await views.last().getAttribute('src'), await picture.getAttribute('src'));
+  assert.match(await dialog.locator('figcaption').textContent(), /Semi-Precious.*#12101/);
+  await dialog.locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
   await page.keyboard.press('Escape');
   assert.ok(await trigger.evaluate(button => button === document.activeElement));
   await page.getByRole('button', { name: 'Open full-size render of both sides' }).press('Space');
   await dialog.getByRole('button', { name: 'Close full render' }).click();
   assert.ok(await dialog.isHidden());
   await next.click();
-  assert.equal(await page.locator('.craft-image.green-gem').count(), 0);
+  assert.ok(await page.locator('.craft-image[data-renderer="card"]').isVisible());
+  for (const slug of ['containment', 'moss-quartz']) {
+    await strip.locator('[data-slug=' + slug + ']').click();
+    const slab = page.locator('.craft-image.back[data-renderer="inspekt"] img');
+    assert.ok((await slab.getAttribute('src')).endsWith(slug + '-back-v6.png'));
+    const detail = page.locator('.craft-details .accessory-detail img');
+    assert.ok((await detail.getAttribute('src')).endsWith(slug + '-front-v6.png'));
+    await detail.evaluate(img => img.decode());
+    await trigger.click();
+    assert.ok(await dialog.locator('.accessory-detail').isVisible());
+    assert.equal(await dialog.locator('figcaption').textContent(), await page.locator('.craft-details li:has(.accessory-detail)').textContent());
+    await page.keyboard.press('Escape');
+  }
   await page.locator('.expand-grid').click();
   assert.equal(await strip.locator('button').count(), crafts.length);
   for (const team of ['ct', 't', 'all']) {

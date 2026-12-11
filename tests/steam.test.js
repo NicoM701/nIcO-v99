@@ -78,11 +78,35 @@ test('each selected craft has a distinct inspect link and local two-sided render
     assert.ok(!(craft.acquired && craft.recorded), 'Use a single date for ' + craft.slug);
     const date = craft.acquired || craft.recorded;
     if (date) assert.equal(new Date(date).toISOString().slice(0, 10), date);
-    const image = await readFile(new URL('../assets/loadout/' + craft.slug + '.jpg', import.meta.url));
-    assert.equal(image.readUInt16BE(0), 0xffd8);
+    const hasAttachment = craft.details.some(d => /^(Charm|Sticker Slab):/.test(d.label));
+    assert.equal(Boolean(craft.renderer), hasAttachment, craft.slug);
+    if (hasAttachment) {
+      assert.ok(['inspekt', 'skinhub'].includes(craft.renderer));
+      const png = craft.renderer === 'inspekt';
+      const views = await Promise.all(['front', 'back'].map(side =>
+        readFile(new URL('../assets/loadout/' + craft.slug + '-' + side + '-v6.' + (png ? 'png' : 'webp'), import.meta.url))));
+      assert.ok(!views[0].equals(views[1]), craft.slug);
+      for (const view of views) {
+        if (png) assert.equal(view.readUInt32BE(0), 0x89504e47);
+        else assert.equal(view.toString('ascii', 8, 12), 'WEBP');
+      }
+    } else {
+      const image = await readFile(new URL('../assets/loadout/' + craft.slug + '.jpg', import.meta.url));
+      assert.equal(image.readUInt16BE(0), 0xffd8);
+    }
     for (const detail of craft.details) {
+      if (detail.label.startsWith('Sticker Slab:')) {
+        const [x, y, size] = detail.crop;
+        assert.ok(size > 0 && x > size / 2 && x < 2520 - size / 2 && y > size / 2 && y < 1500 - size / 2);
+        assert.ok(!detail.icon);
+        continue;
+      }
       const icon = await readFile(new URL('../assets/loadout/' + detail.icon, import.meta.url));
-      assert.equal(icon.readUInt32BE(0), 0x89504e47);
+      if (detail.label.startsWith('Charm:')) {
+        assert.ok(Number.isInteger(craft.charmTemplate));
+        assert.equal(detail.icon, 'charm-' + craft.charmTemplate + '-v6.webp');
+        assert.equal(icon.toString('ascii', 8, 12), 'WEBP');
+      } else assert.equal(icon.readUInt32BE(0), 0x89504e47);
     }
   }
 });

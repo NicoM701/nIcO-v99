@@ -2,6 +2,36 @@ import { crafts } from './crafts.js';
 
 let steamRequest;
 let expires = 0;
+const sources = {
+  inspekt: ['Inspekt', 'https://inspekt.gg/tools/cs2-inspect-link-viewer'],
+  skinhub: ['SkinHub', 'https://skinhub.gg/inspect'],
+  card: ['SteamInventory.gg', 'https://steaminventory.gg/tools/screenshot'],
+};
+
+function artwork(item, side = 'front') {
+  const base = '/assets/loadout/' + item.slug;
+  if (!item.renderer) return base + '.jpg';
+  return base + '-' + side + '-v6.' + (item.renderer === 'inspekt' ? 'png' : 'webp');
+}
+
+function detailIcon(item, detail) {
+  const badge = document.createElement('img');
+  badge.alt = '';
+  if (detail.icon) {
+    badge.src = '/assets/loadout/' + detail.icon;
+    return badge;
+  }
+  // The slab's nested sticker is visible in the studio render, unlike its catalog icon.
+  const [x, y, size] = detail.crop;
+  const frame = document.createElement('span');
+  frame.className = 'accessory-detail';
+  badge.src = artwork(item);
+  badge.style.width = 2520 / size * 100 + '%';
+  badge.style.left = (0.5 - x / size) * 100 + '%';
+  badge.style.top = (0.5 - y / size) * 100 + '%';
+  frame.append(badge);
+  return frame;
+}
 
 export async function updateSteam(root) {
   if (!steamRequest || expires <= Date.now()) {
@@ -30,6 +60,7 @@ export function initLoadout(root) {
   const dialog = find('.render-dialog');
   const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   const status = find('.sync-status');
+  const credit = find('.render-credit');
   let selection = crafts;
   let active = crafts[0];
   let matches;
@@ -45,6 +76,7 @@ export function initLoadout(root) {
   function showSide(side) {
     picture.classList.toggle('back', side === 'back');
     sides.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.side === side)));
+    image.src = artwork(active, side);
   }
 
   function revealSelection() {
@@ -60,9 +92,12 @@ export function initLoadout(root) {
 
   function show(item) {
     active = item;
-    const path = '/assets/loadout/' + item.slug + '.jpg';
-    image.src = path;
-    picture.classList.toggle('green-gem', item.charmTemplate === 12101);
+    picture.dataset.renderer = item.renderer || 'card';
+    picture.dataset.slug = item.slug;
+    image.src = artwork(item, picture.classList.contains('back') ? 'back' : 'front');
+    const [label, href] = sources[picture.dataset.renderer];
+    credit.textContent = label + ' ↗';
+    credit.href = href;
     image.alt = item.type + ' | ' + item.finish;
     find('.craft-type').textContent = item.type;
     find('.craft-name').textContent = item.finish;
@@ -84,13 +119,10 @@ export function initLoadout(root) {
     const current = document.createElement('b');
     current.textContent = String(selection.indexOf(item) + 1).padStart(2, '0');
     find('.position').replaceChildren(current, ' / ' + selection.length);
-    find('.craft-details').replaceChildren(...item.details.map(({ label, count, icon }) => {
+    find('.craft-details').replaceChildren(...item.details.map(detail => {
+      const { label, count } = detail;
       const row = document.createElement('li');
-      const badge = document.createElement('img');
-      badge.src = '/assets/loadout/' + icon;
-      badge.alt = '';
-      if (item.charmTemplate === 12101 && label === 'Charm: Semi-Precious') badge.className = 'green-gem-icon';
-      row.append(badge);
+      row.append(detailIcon(item, detail));
       if (count > 1) {
         const quantity = document.createElement('span');
         quantity.className = 'quantity';
@@ -125,14 +157,14 @@ export function initLoadout(root) {
       thumb.alt = '';
       thumb.loading = 'lazy';
       thumb.decoding = 'async';
-      thumb.src = '/assets/loadout/' + item.slug + '.jpg';
+      thumb.src = artwork(item);
       const name = document.createElement('span');
       const type = document.createElement('small');
       type.textContent = item.variant ? item.type.replace(/^Souvenir /, '') + ' · ' + item.finish : item.type;
       name.append(type, item.variant || item.finish);
       const frame = document.createElement('div');
       frame.className = 'thumb-frame';
-      frame.classList.toggle('green-gem', item.charmTemplate === 12101);
+      frame.dataset.renderer = item.renderer || 'card';
       frame.append(thumb);
       button.append(frame, name);
       button.addEventListener('click', () => {
@@ -157,11 +189,30 @@ export function initLoadout(root) {
   sides.forEach(button => button.addEventListener('click', () => showSide(button.dataset.side)));
   function displayRender() {
     const sheet = dialog.querySelector('.render-sheet');
-    sheet.classList.toggle('green-gem', active.charmTemplate === 12101);
-    const full = sheet.querySelector('img');
-    full.src = image.src;
-    full.alt = image.alt;
+    sheet.dataset.renderer = active.renderer || 'card';
+    const views = active.renderer ? ['front', 'back'] : ['both sides'];
+    sheet.replaceChildren(...views.map(side => {
+      const full = document.createElement('img');
+      full.src = artwork(active, side);
+      full.alt = image.alt + ' · ' + side;
+      return full;
+    }));
+    const accessory = active.details.find(d => /^(Charm|Sticker Slab):/.test(d.label));
+    if (accessory) {
+      const closeup = document.createElement('figure');
+      closeup.className = 'render-accessory';
+      const caption = document.createElement('figcaption');
+      caption.textContent = accessory.label;
+      if (active.charmTemplate) {
+        const seed = document.createElement('small');
+        seed.textContent = 'Charm template #' + active.charmTemplate;
+        caption.append(seed);
+      }
+      closeup.append(detailIcon(active, accessory), caption);
+      sheet.prepend(closeup);
+    }
     dialog.showModal();
+    dialog.scrollTop = 0;
   }
   picture.addEventListener('click', displayRender);
   find('.full-render').addEventListener('click', displayRender);

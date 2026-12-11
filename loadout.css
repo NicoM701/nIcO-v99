@@ -174,32 +174,48 @@
 .craft-image img, .thumb-frame img { position: absolute; inset: 0; height: 100%; }
 .craft-image.back img { object-position: 50% 84.5%; }
 
-/* The renderer uses the purple default for Semi-Precious. Template 12101
-   is green. Limit the display tint to the gem on each side of this card. */
-.green-gem { isolation: isolate; }
-.green-gem::after, .render-sheet.green-gem::before {
-  content: '';
+.craft-image[data-renderer="skinhub"] img, .thumb-frame[data-renderer="skinhub"] img {
+  object-position: center;
+  object-fit: contain;
+  mask-image: none;
+  padding: 1.5% 5%;
+}
+
+.craft-image[data-renderer="inspekt"] img, .thumb-frame[data-renderer="inspekt"] img {
+  object-position: center;
+  mask-image: none;
+}
+
+.collection [data-slug="jormungandr"] img, .collection [data-slug="road-rash"] img {
+  object-fit: contain;
+  background: #101113;
+}
+
+.render-sheet[data-renderer="skinhub"] { padding: 40px 5%; }
+.render-sheet[data-renderer="skinhub"] img { max-height: 65dvh; object-fit: contain; }
+.render-sheet img + img { border-top: 1px solid var(--border-card); }
+.render-sheet[data-renderer="skinhub"] img + img {
+  margin-top: 24px;
+  padding-top: 24px;
+}
+
+.accessory-detail {
+  display: block;
+  flex: none;
+  position: relative;
+  width: 32px;
+  height: 32px;
+  margin-inline: 3px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #101118;
+}
+
+.collection .accessory-detail img {
   position: absolute;
-  pointer-events: none;
-  z-index: 1;
-  left: 67%;
-  top: 33.6%;
-  width: 4.65%;
-  height: 28.5%;
-  clip-path: polygon(25% 0,83% 0,81% 29%,100% 33%,100% 49%,82% 50%,82% 78%,96% 100%,61% 100%,38% 94%,22% 84%,13% 48%,0 48%,0 30%,27% 28%);
-  background: #00ff80;
-  mix-blend-mode: hue;
+  height: auto;
+  max-width: none;
 }
-.back.green-gem::after, .render-sheet.green-gem::before {
-  left: 26.55%;
-  width: 5.55%;
-  top: 32.2%;
-  height: 32.2%;
-  clip-path: polygon(20% 0,78% 0,75% 30%,100% 32%,100% 48%,83% 50%,85% 78%,62% 95%,35% 100%,4% 100%,23% 78%,19% 46%,0 46%,0 30%,23% 28%);
-}
-.render-sheet.green-gem::after { top: 23.9%; height: 11.4%; }
-.render-sheet.green-gem::before { top: 63.8%; height: 12.7%; }
-.green-gem-icon { filter: hue-rotate(-58deg); }
 
 .render-dialog {
   background: #101118;
@@ -223,7 +239,31 @@
   font-size: 1.4rem;
 }
 .render-sheet { position: relative; }
-.render-sheet img { width: 100%; height: auto; display: block; }
+.render-sheet > img { width: 100%; height: auto; display: block; }
+
+.render-accessory {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 44px 18px 14px;
+  color: var(--purple-100);
+  font-weight: 600;
+}
+
+.render-sheet[data-renderer="skinhub"] .render-accessory { padding-top: 0; }
+.render-accessory > img, .render-accessory .accessory-detail {
+  width: clamp(80px, 13vw, 144px);
+  height: clamp(80px, 13vw, 144px);
+  object-fit: contain;
+  flex: none;
+}
+
+.render-accessory small {
+  display: block;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
 
 .collection .render-credit {
   justify-self: end;
@@ -395,6 +435,7 @@
   .craft-values { padding: 8px 0; }
   .craft-details { padding-block: 8px; min-height: 100px; }
   .craft-details img { height: 28px; }
+  .accessory-detail { width: 28px; height: 28px; margin-inline: 5px; }
   .craft-details:has(li:nth-child(4)) img { height: 21px; width: 25px; }
   .craft-strip { --columns: 5; --gap: 8px; }
   .teams button, .sides button { min-height: 38px; }

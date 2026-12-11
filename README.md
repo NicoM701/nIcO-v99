@@ -17,23 +17,31 @@ Personal gaming hub & config viewer for **nIcO v99**.
 ### Green Loadout
 
 `/loadout` displays a curated set of public Steam items. Each entry in
-`js/crafts.js` pairs an asset ID and inspect certificate with one original
-1600 × 1344 JPG from [SteamInventory.gg](https://steaminventory.gg/tools/screenshot).
+`js/crafts.js` pairs an asset ID and inspect certificate with a two-sided image.
+Items with charms or sticker slabs use individual front and back images.
+The `renderer` field selects transparent [SkinHub](https://skinhub.gg/inspect)
+WebPs or PNGs exported from the [Inspekt studio](https://inspekt.gg/tools/cs2-inspect-link-viewer).
+Use the studio for overlapping sticker slots and slabs. Check the template
+number and visible sticker count against the inspect link before exporting.
+Other items use a 1600 × 1344 JPG from [SteamInventory.gg](https://steaminventory.gg/tools/screenshot).
 The gallery frames the two sides with CSS. Open the full card by selecting
 the image or the expand icon. The selected side stays visible while browsing.
-“Show all” expands the thumbnail strip into a grid. Sticker and charm icons
-come from Steam's item descriptions. The CT and T filters indicate which
-side can use each finish.
+“Show all” expands the thumbnail strip into a grid. The CT and T filters
+indicate which side can use each finish.
+
+Sticker icons come from Steam. Each charm uses an individual WebP from
+[SkinHub](https://skinhub.gg/) with its Steam charm template set as the seed.
+The seed differs from the finish pattern. Slabs use a detail view of the
+actual sticker in the capture. The three values in `crop` are the center
+X, center Y and square size in source pixels. Check the framing after
+replacing a capture. Verify all sticker positions visually, especially when
+multiple stickers share a slot.
 
 The gallery stores a calendar date per craft. `acquired` is the documented
 incoming event (the original unboxing for the M9). `recorded` is an upper
 bound from a later confirmed inventory event when the acquisition is unclear.
 The interface labels this “In inventory by”. Missing dates display “Unknown”.
 Price, trade partner and account history are not part of this data.
-
-The Semi-Precious charm with Steam template 12101 has a green hue correction
-in the viewer, thumbnails and full-size dialog. The original renderer output
-uses the purple default. Recheck the overlay if the source framing changes.
 
 `/api/steam` reads v99's public profile and inventory with a one-hour CDN cache.
 It exposes only the account's CS2 hours and a match status for each selected
