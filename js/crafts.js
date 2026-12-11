@@ -39,7 +39,9 @@ export const crafts = [
     "details": [],
     "certificate": "87974817221230869F7B84A73C83AF81B784BF6D6F786084C73E83EFB5F78F60449539",
     "classInfo": "7993038822/188530139",
-    "acquired": "2022-08-28"
+    "acquired": "2022-08-28",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "49317258102",
@@ -104,7 +106,9 @@ export const crafts = [
     ],
     "certificate": "4A5AC1D383C38F4B52766AD341624E7A4E72EEE4B4B1490A32285E42495AB41B674A4A0A8A770AE982770F42B94677284F42485AB41B284F424A5AB41B2845424E5AB41B77D2CE57750F4AE65DF122DB483A4267E3EE8E",
     "classInfo": "8246896335/8521138864",
-    "acquired": "2026-07-08"
+    "acquired": "2026-07-08",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "52867083673",
@@ -125,7 +129,9 @@ export const crafts = [
     ],
     "certificate": "B2A22B694C4A76B3AA8E922BB99AB682B68A566E0D58B1F219B6D0A6BAB2A215969FB2B22E738FEAFB530FF7C273BC8CD0A6BAB6A215969FB2B272708F9A02678CF712DD218FD0A6BAB6A215969FB2B25FF08F68836F8CF712AB8B0ED0A6BAB6A215969FB2B288708F288A4E8CF76255408ED0A6BAB1A215969FB2B274F08FFEFBDC8CF73275E709DA20B0C2BA45547E39",
     "classInfo": "8246941130/6278030537",
-    "acquired": "2026-07-08"
+    "acquired": "2026-07-08",
+    "renderer": "inspekt",
+    "revision": 7
   },
   {
     "id": "47769336013",
@@ -169,7 +175,9 @@ export const crafts = [
     "details": [],
     "certificate": "190997ABA58375013B39971E311C291D21D9A6F0F41A59AA1D71596911E5604631",
     "classInfo": "7993037040/188530139",
-    "acquired": "2023-03-11"
+    "acquired": "2023-03-11",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "49316826622",
@@ -475,7 +483,9 @@ export const crafts = [
     ],
     "certificate": "918160127C5EFD8980B16593B992A195A96162757992D1D0F3949990811593F990E19519B3EBC4",
     "classInfo": "7993043044/6276440902",
-    "acquired": "2023-03-18"
+    "acquired": "2023-03-18",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "47544146015",
@@ -495,7 +505,9 @@ export const crafts = [
     ],
     "certificate": "2838F798C0A69929303608E32B0029182C10B3AB88C32B689C2B4A2D202838AC2A4A2D202938AC2A4A2D202A38AC2A4A2D202B38AC2A40385830DC5FCFA8",
     "classInfo": "7993037937/6276299352",
-    "acquired": "2022-10-10"
+    "acquired": "2022-10-10",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "49316937759",
@@ -619,7 +631,9 @@ export const crafts = [
     "details": [],
     "certificate": "F0E016061D3F9CE8F2D035F3D8F3C0F4C879047411F3B02FF798F180F42CF472E0",
     "classInfo": "7993040066/480085569",
-    "acquired": "2023-03-18"
+    "acquired": "2023-03-18",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "51830460668",
@@ -640,7 +654,9 @@ export const crafts = [
     "certificate": "F8E80459207239F9E0F0D871F0D0FBC8F4C012405C1CFBB806FB9AECF0F9E81DDEE5F8F8F8F8DDF8F878C7D5F8F8F8F8907AFA88F0D30F4181",
     "classInfo": "7993040493/6276369276",
     "acquired": "2026-05-22",
-    "variant": "NAVI · Stockholm"
+    "variant": "NAVI · Stockholm",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "49317093271",
@@ -720,7 +736,9 @@ export const crafts = [
     "details": [],
     "certificate": "1707B1C7F6C797160F19379F123F1327132FCCCAB0FD14578B147F16671F3DF90DFF",
     "classInfo": "7993042428/188530139",
-    "acquired": "2024-08-23"
+    "acquired": "2024-08-23",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "49316964362",
@@ -756,7 +774,9 @@ export const crafts = [
     "details": [],
     "certificate": "B0A041196938C1A8A090A098B280B488386B015DB3F087D8B1C0A77E66053A",
     "classInfo": "188530681/519977179",
-    "acquired": "2023-05-15"
+    "acquired": "2023-05-15",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "50253864682",
@@ -770,7 +790,9 @@ export const crafts = [
     "details": [],
     "certificate": "9C8C76216806279D84A3BC479AB49FAC98A46D0D7D759FDC5E99F4159DEC98593C3C72",
     "classInfo": "7993048242/480085569",
-    "acquired": "2026-03-11"
+    "acquired": "2026-03-11",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "48820410497",
@@ -784,7 +806,9 @@ export const crafts = [
     "details": [],
     "certificate": "9F8F1E2E2E702A9E879BBF0A99B79BAF9BA7612630749CDF589EF7FAEF9BF31CBA93",
     "classInfo": "7993036235/480085569",
-    "acquired": "2026-01-05"
+    "acquired": "2026-01-05",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "48246283508",
@@ -798,7 +822,9 @@ export const crafts = [
     "details": [],
     "certificate": "5949ADE09684EA58417E79A651715D695D6195ABDCB75A19ED5A3195582951BC18BB60",
     "classInfo": "7993035664/188530139",
-    "acquired": "2025-12-05"
+    "acquired": "2025-12-05",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "49704806538",
@@ -812,7 +838,9 @@ export const crafts = [
     "details": [],
     "certificate": "5949D388D5CCE058417179A458715A695D6191DFF1845A19E15B312C29414EAE5755",
     "classInfo": "241578325/302028390",
-    "acquired": "2026-02-15"
+    "acquired": "2026-02-15",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "49317076954",
@@ -914,7 +942,9 @@ export const crafts = [
     "details": [],
     "certificate": "3424F4ADABE8F3352C2A14F3321C3004300C9FEDDAEA3774605C8635443CBE4D31C0",
     "classInfo": "7993038380/188530139",
-    "acquired": "2026-08-23"
+    "acquired": "2026-08-23",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "53465364546",
@@ -928,7 +958,9 @@ export const crafts = [
     "details": [],
     "certificate": "EEFE2C1E4C7829EFF6E3CE74E5C6EADEEAD656794802EDAE7CEB8625EF9EEAC64C27BD",
     "classInfo": "8247053441/480085569",
-    "acquired": "2026-08-23"
+    "acquired": "2026-08-23",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "50255325992",
@@ -942,7 +974,9 @@ export const crafts = [
     "details": [],
     "certificate": "E0F048362D7B5BE1F8C0C032E2C8E3D0E4D81D505438E3A061E48860E190E8F9F44013",
     "classInfo": "7993041607/188530139",
-    "acquired": "2026-03-11"
+    "acquired": "2026-03-11",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "49998196362",
@@ -956,7 +990,9 @@ export const crafts = [
     "details": [],
     "certificate": "5545DF88AAF5EF544D6A7590507D5165516D93F8E8B95615DC563D2125511EFC2E7D",
     "classInfo": "7993039173/480085569",
-    "acquired": "2026-02-28"
+    "acquired": "2026-02-28",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "49892976705",
@@ -970,7 +1006,9 @@ export const crafts = [
     "details": [],
     "certificate": "0D1DCCDDE4E3B40C151C2D8207250F3D0935C8E98BE60E4D920C654F7D15DF6A2219",
     "classInfo": "7993039205/302028390",
-    "acquired": "2026-02-24"
+    "acquired": "2026-02-24",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "23307962708",
@@ -990,7 +1028,9 @@ export const crafts = [
     ],
     "certificate": "85955117086FD39D8CA57E84AD81B581BD50675A6B86C50A84E7808D86950187ED84F581005E9B07",
     "classInfo": "241583760/6276309213",
-    "acquired": "2021-09-10"
+    "acquired": "2021-09-10",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "50560341994",
@@ -1004,7 +1044,9 @@ export const crafts = [
     "details": [],
     "certificate": "0111EBAE87ACBD00192321940B2900310539D5A39AEB02418E026979711960E59DF5",
     "classInfo": "7993037513/302028390",
-    "acquired": "2026-03-23"
+    "acquired": "2026-03-23",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "50344100894",
@@ -1018,7 +1060,9 @@ export const crafts = [
     "details": [],
     "certificate": "A3B33D2B5B6618A2BBBD8325A98BA193A79B1F71104FA0E33EA7CBD4D3BBEC9B386F",
     "classInfo": "7993038434/302028390",
-    "acquired": "2026-03-14"
+    "acquired": "2026-03-14",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "50274320467",
@@ -1032,7 +1076,9 @@ export const crafts = [
     "details": [],
     "certificate": "0111D281D4A5BA00192121FA052902310539D2A385EA0241CE05696F7109F5449DF5",
     "classInfo": "7993043647/188530139",
-    "acquired": "2026-03-12"
+    "acquired": "2026-03-12",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "50253857881",
@@ -1046,7 +1092,9 @@ export const crafts = [
     "details": [],
     "certificate": "6575BCED91FFDE647D5A458B674D6455615DE091E48C6625B9620DE864157224BFD755",
     "classInfo": "7993045399/519977179",
-    "acquired": "2026-03-11"
+    "acquired": "2026-03-11",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "49704913587",
@@ -1060,7 +1108,9 @@ export const crafts = [
     "details": [],
     "certificate": "4151F2D4D2D4F840595E61D04B694071457981C8EDAA4201A5472937315949F87321",
     "classInfo": "7993037070/302028390",
-    "acquired": "2026-02-15"
+    "acquired": "2026-02-15",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "49317162526",
@@ -1162,7 +1212,9 @@ export const crafts = [
     "details": [],
     "certificate": "4252BCAFCBAAF4435A4162BB406A4072467AEDE9EFA14102E9452A7D3255B27FFB3A",
     "classInfo": "7993041091/519977179",
-    "acquired": "2026-01-18"
+    "acquired": "2026-01-18",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "48410704961",
@@ -1175,7 +1227,9 @@ export const crafts = [
     "pattern": "451",
     "details": [],
     "certificate": "B2A2734A301E06B3AAB9925BBA9AB682B68A3B300443B1F271B1DAB3C2BAC9E5D7AE",
-    "classInfo": "7993038530/188530139"
+    "classInfo": "7993038530/188530139",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "46956288446",
@@ -1189,7 +1243,9 @@ export const crafts = [
     "details": [],
     "certificate": "30208E83F0C69E31283D10CB321834003408C2F1D7C53370893658314027CF7094BC",
     "classInfo": "7993038465/519977179",
-    "acquired": "2024-01-19"
+    "acquired": "2024-01-19",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "28873761340",
@@ -1210,7 +1266,9 @@ export const crafts = [
     ],
     "certificate": "B1A10D753B79DAA9BC911DB299B481B58952776043B2F10FB5D3B4B9B1A10D92D3B4B9B0A10D92D3B4B9B3A10D92D3B4B9B2A10D92D998C1B98753C88F",
     "classInfo": "7993038650/6276382092",
-    "acquired": "2022-11-26"
+    "acquired": "2022-11-26",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "28514064887",
@@ -1224,7 +1282,9 @@ export const crafts = [
     "details": [],
     "certificate": "5D4DAAEE95C137455E7DCA5C755C6D5965DEC2C2B05E1D945C35682D5D2468523E",
     "classInfo": "188530281/0",
-    "acquired": "2023-02-03"
+    "acquired": "2023-02-03",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "27216012641",
@@ -1238,7 +1298,9 @@ export const crafts = [
     "details": [],
     "certificate": "1101F0DBDCA074093231DD143915211529819AE6EA12519D1779106119C377B65D",
     "classInfo": "7993043539/188530139",
-    "acquired": "2022-09-23"
+    "acquired": "2022-09-23",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "51829090826",
@@ -1253,7 +1315,9 @@ export const crafts = [
     "details": [],
     "certificate": "EBFB613F6F612AEAF3F8CB57EDC3E9DBE7D355052801E8AB38EC8374E99BE33C214CEA",
     "classInfo": "7993038607/6276419700",
-    "acquired": "2026-05-22"
+    "acquired": "2026-05-22",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "50253894599",
@@ -1268,7 +1332,9 @@ export const crafts = [
     "details": [],
     "certificate": "C5D50262335F7EC4DDFAE556C4EDC4F5C1FD09547E29C6856FC3ADC4B5D23181EAC5",
     "classInfo": "7993045981/519977179",
-    "acquired": "2026-03-11"
+    "acquired": "2026-03-11",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "50253893223",
@@ -1283,7 +1349,9 @@ export const crafts = [
     "details": [],
     "certificate": "DECE3942284465DFC6E1FE4DDFF6DFEEDAE6463D4632DD9E6CDCB656DFAEC9EFB7D7FD",
     "classInfo": "7993045981/519977179",
-    "acquired": "2026-03-11"
+    "acquired": "2026-03-11",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "50253862320",
@@ -1297,7 +1365,9 @@ export const crafts = [
     "details": [],
     "certificate": "8D9D3D267917368C95B2AD278FA58CBD89B5767C356D8ECD518BE5018CFD95E866E1CC",
     "classInfo": "7993044315/302028390",
-    "acquired": "2026-03-11"
+    "acquired": "2026-03-11",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "31209485941",
@@ -1317,7 +1387,9 @@ export const crafts = [
     ],
     "certificate": "3929CCD5D2984D2111199D31113A093D01FE90EDD03A79E23E5B3C313929BE3B5B3C313829BE3B5B3C313B29BE3B5B3C313A29BE3B5138492E1AB10C96",
     "classInfo": "7993035537/6278764794",
-    "acquired": "2023-03-14"
+    "acquired": "2023-03-14",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "53880117855",
@@ -1342,7 +1414,9 @@ export const crafts = [
     ],
     "certificate": "4B5B94FFCE97834A53566B924963487B4F73B7FAEFBB480B8E4E294E434A5BF86F294E43495B886F23FC493B4FD139017B",
     "classInfo": "7993051286/6352518628",
-    "acquired": "2026-09-23"
+    "acquired": "2026-09-23",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "44807669318",
@@ -1356,7 +1430,9 @@ export const crafts = [
     "details": [],
     "certificate": "0E1EC882F5FBA80F164E2E8304260C3E0A368F9F99E50D4EC90A660F7E168C2DC792",
     "classInfo": "7993037013/302028390",
-    "acquired": "2025-06-27"
+    "acquired": "2025-06-27",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "49977515639",
@@ -1370,7 +1446,9 @@ export const crafts = [
     "details": [],
     "certificate": "E0F0175C71775AE1F8EAC076EAC8E1D0E4D8140A7012E3A03EE3888F90F836BF6CFC",
     "classInfo": "7993035600/302028390",
-    "acquired": "2026-02-27"
+    "acquired": "2026-02-27",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "51830488078",
@@ -1406,7 +1484,9 @@ export const crafts = [
     ],
     "certificate": "F4E47A0C2D7E35F5ECFCD47DFCDCF7C4F8CC4E661E11F7B474F096E0FCF4E458DBE9F4F4F4F4D1F4F474CBD9F4F4F4F496E0FCF5E46DF9E9F4F4F4F4D1F4F474CBD9F4F4F4F496E0FCF6E478DBE9F4F4F4F4D1F4F474CBD9F4F4F4F496E0FCF7E454DBE9F4F4F4F4D1F4F474CBD9F4F4F4F49C75F684FCB13D1A42",
     "classInfo": "7993040493/6276327747",
-    "acquired": "2026-05-22"
+    "acquired": "2026-05-22",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "28421365810",
@@ -1442,7 +1522,9 @@ export const crafts = [
     ],
     "certificate": "6A7AD8AAC49A0372624AE36242695A6652DA96948F692AED6B087E626A7AF367776A6A6A6A4F6A6AEA55476A6A6A6A087E626B7AD74D776A6A6A6A4F6A6AEA55476A6A6A6A087E62687AFF4D776A6A6A6A4F6A6AEA55476A6A6A6A087E62697A8F4C776A6A6A6A4F6A6AEA55476A6A6A6A026B1A6277B31A65",
     "classInfo": "7993040493/6276350326",
-    "acquired": "2023-01-27"
+    "acquired": "2023-01-27",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "51829069842",
@@ -1457,7 +1539,9 @@ export const crafts = [
     "details": [],
     "certificate": "5B4BC9EBD8D19A5A43487BE75D73596B5763AEE4E7A9581B8F5C33F3592B5383351926",
     "classInfo": "7993038711/6276299849",
-    "acquired": "2026-05-22"
+    "acquired": "2026-05-22",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "51831181054",
@@ -1493,7 +1577,9 @@ export const crafts = [
     ],
     "certificate": "2636D8BBA2ADE7273E0106D8210E27162A1EB6C2E4D62566952544232E2636FD1844232E2536BF2B44232E2436991844232E273695184E17562ED39B2CF6",
     "classInfo": "7993036039/6418451851",
-    "acquired": "2026-05-22"
+    "acquired": "2026-05-22",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "51831166585",
@@ -1528,7 +1614,9 @@ export const crafts = [
     ],
     "certificate": "9E8E67321D155F9F8684BE2398B69FAE92A62B2F306B9DDE469AFC8A969E8E43B8839E9E9E9EBB9E9E1EA1B39E9E9E9EFC8A969F8E6BB8839E9E9E9EBB9E9E1EA1B39E9E9E9EFC8A969C8E23B9839E9E9E9EBB9E9E1EA1B39E9E9E9EFC8A969D8E0293839E9E9E9EBB9E9E1EA1B39E9E9E9EF62A9FEE96D2E9054C",
     "classInfo": "7993036224/6276307517",
-    "acquired": "2026-05-22"
+    "acquired": "2026-05-22",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "44807649457",
@@ -1542,7 +1630,9 @@ export const crafts = [
     "details": [],
     "certificate": "A3B312525A5605A2BBAB833FA98BA293A79B0C51577FA0E32BA7CBA2D3BBC9F1623F",
     "classInfo": "7993036104/302028390",
-    "acquired": "2025-06-27"
+    "acquired": "2025-06-27",
+    "renderer": "skinhub",
+    "revision": 7
   },
   {
     "id": "49281201279",
@@ -1556,6 +1646,8 @@ export const crafts = [
     "details": [],
     "certificate": "BFAF4057327408BEA7BD9F54BA97BA8FBB876C071553BCFF51BCD7FECFBB763525A3",
     "classInfo": "7993038942/480085569",
-    "acquired": "2025-12-25"
+    "acquired": "2025-12-25",
+    "renderer": "skinhub",
+    "revision": 7
   }
 ];

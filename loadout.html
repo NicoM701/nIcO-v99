@@ -61,6 +61,18 @@
   </nav>
 
   <main class="collection" id="swappable-content">
+    <svg class="light-filters" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="skin-bloom" x="-35%" y="-50%" width="170%" height="200%" color-interpolation-filters="sRGB">
+          <feComponentTransfer result="softEdges">
+            <feFuncA type="table" tableValues="0 0 .035 .11 .19 .25 .30 .35 .40 .45 .50 .55 .60 .65 .70 .75 .80 .85 .90 .95 1"/>
+          </feComponentTransfer>
+          <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  .21 .72 .07 1 -1.26"/>
+          <feGaussianBlur stdDeviation="14"/>
+          <feBlend in2="softEdges" mode="screen"/>
+        </filter>
+      </defs>
+    </svg>
     <div class="collection-heading">
       <h1>Green Loadout</h1>
       <div class="craft-step" role="group" aria-label="Browse crafts">
@@ -86,9 +98,9 @@
           </button>
         </div>
         <button class="craft-image" type="button" aria-haspopup="dialog" aria-label="Open full-size render of both sides">
-          <img alt="" width="1600" height="1344" fetchpriority="high">
+          <img alt="" fetchpriority="high">
         </button>
-        <a class="render-credit" href="https://steaminventory.gg/tools/screenshot" target="_blank" rel="noopener noreferrer">SteamInventory.gg ↗</a>
+        <a class="render-credit" href="https://inspekt.gg/tools/cs2-inspect-link-viewer" target="_blank" rel="noopener noreferrer">Inspekt ↗</a>
       </div>
       <div class="craft-info">
         <div class="craft-caption" aria-live="polite" aria-atomic="true">

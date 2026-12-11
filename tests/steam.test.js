@@ -78,21 +78,22 @@ test('each selected craft has a distinct inspect link and local two-sided render
     assert.ok(!(craft.acquired && craft.recorded), 'Use a single date for ' + craft.slug);
     const date = craft.acquired || craft.recorded;
     if (date) assert.equal(new Date(date).toISOString().slice(0, 10), date);
-    const hasAttachment = craft.details.some(d => /^(Charm|Sticker Slab):/.test(d.label));
-    assert.equal(Boolean(craft.renderer), hasAttachment, craft.slug);
-    if (hasAttachment) {
-      assert.ok(['inspekt', 'skinhub'].includes(craft.renderer));
-      const png = craft.renderer === 'inspekt';
-      const views = await Promise.all(['front', 'back'].map(side =>
-        readFile(new URL('../assets/loadout/' + craft.slug + '-' + side + '-v6.' + (png ? 'png' : 'webp'), import.meta.url))));
-      assert.ok(!views[0].equals(views[1]), craft.slug);
-      for (const view of views) {
-        if (png) assert.equal(view.readUInt32BE(0), 0x89504e47);
-        else assert.equal(view.toString('ascii', 8, 12), 'WEBP');
+    assert.ok(['inspekt', 'skinhub'].includes(craft.renderer), craft.slug);
+    const png = craft.renderer === 'inspekt';
+    const views = await Promise.all(['front', 'back'].map(side =>
+      readFile(new URL('../assets/loadout/' + craft.slug + '-' + side + '-v' + (craft.revision ?? 6) +
+        (png ? '.png' : '.webp'), import.meta.url))));
+    assert.ok(!views[0].equals(views[1]), craft.slug);
+    for (const view of views) {
+      if (png) {
+        assert.equal(view.readUInt32BE(0), 0x89504e47);
+        assert.equal(view.readUInt32BE(16), 2520);
+        assert.equal(view.readUInt32BE(20), 1500);
+      } else {
+        assert.equal(view.toString('ascii', 8, 12), 'WEBP');
+        assert.equal(view.toString('ascii', 12, 16), 'VP8X');
+        assert.ok(view[20] & 0x10, craft.slug + ' needs an alpha channel');
       }
-    } else {
-      const image = await readFile(new URL('../assets/loadout/' + craft.slug + '.jpg', import.meta.url));
-      assert.equal(image.readUInt16BE(0), 0xffd8);
     }
     for (const detail of craft.details) {
       if (detail.label.startsWith('Sticker Slab:')) {

@@ -5,13 +5,16 @@ let expires = 0;
 const sources = {
   inspekt: ['Inspekt', 'https://inspekt.gg/tools/cs2-inspect-link-viewer'],
   skinhub: ['SkinHub', 'https://skinhub.gg/inspect'],
-  card: ['SteamInventory.gg', 'https://steaminventory.gg/tools/screenshot'],
 };
 
 function artwork(item, side = 'front') {
   const base = '/assets/loadout/' + item.slug;
-  if (!item.renderer) return base + '.jpg';
-  return base + '-' + side + '-v6.' + (item.renderer === 'inspekt' ? 'png' : 'webp');
+  return base + '-' + side + '-v' + (item.revision ?? 6) + (item.renderer === 'inspekt' ? '.png' : '.webp');
+}
+
+function frameArtwork(frame, item) {
+  frame.dataset.renderer = item.renderer;
+  frame.dataset.art = item.slug;
 }
 
 function detailIcon(item, detail) {
@@ -92,8 +95,7 @@ export function initLoadout(root) {
 
   function show(item) {
     active = item;
-    picture.dataset.renderer = item.renderer || 'card';
-    picture.dataset.slug = item.slug;
+    frameArtwork(picture, item);
     image.src = artwork(item, picture.classList.contains('back') ? 'back' : 'front');
     const [label, href] = sources[picture.dataset.renderer];
     credit.textContent = label + ' ↗';
@@ -164,7 +166,7 @@ export function initLoadout(root) {
       name.append(type, item.variant || item.finish);
       const frame = document.createElement('div');
       frame.className = 'thumb-frame';
-      frame.dataset.renderer = item.renderer || 'card';
+      frameArtwork(frame, item);
       frame.append(thumb);
       button.append(frame, name);
       button.addEventListener('click', () => {
@@ -189,13 +191,15 @@ export function initLoadout(root) {
   sides.forEach(button => button.addEventListener('click', () => showSide(button.dataset.side)));
   function displayRender() {
     const sheet = dialog.querySelector('.render-sheet');
-    sheet.dataset.renderer = active.renderer || 'card';
-    const views = active.renderer ? ['front', 'back'] : ['both sides'];
-    sheet.replaceChildren(...views.map(side => {
+    sheet.replaceChildren(...['front', 'back'].map(side => {
+      const frame = document.createElement('div');
+      frame.className = 'full-frame';
+      frameArtwork(frame, active);
       const full = document.createElement('img');
       full.src = artwork(active, side);
       full.alt = image.alt + ' · ' + side;
-      return full;
+      frame.append(full);
+      return frame;
     }));
     const accessory = active.details.find(d => /^(Charm|Sticker Slab):/.test(d.label));
     if (accessory) {

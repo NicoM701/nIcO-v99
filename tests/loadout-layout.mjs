@@ -65,7 +65,7 @@ async function check(width, height, touch = false) {
   const trigger = page.getByRole('button', { name: 'Open full-size render', exact: true });
   await trigger.press('Enter');
   const dialog = page.getByRole('dialog', { name: 'Both sides of the craft' });
-  const views = dialog.locator('.render-sheet > img');
+  const views = dialog.locator('.render-sheet .full-frame > img');
   assert.equal(await views.count(), 2);
   assert.equal(await views.last().getAttribute('src'), await picture.getAttribute('src'));
   assert.match(await dialog.locator('figcaption').textContent(), /Semi-Precious.*#12101/);
@@ -76,7 +76,14 @@ async function check(width, height, touch = false) {
   await dialog.getByRole('button', { name: 'Close full render' }).click();
   assert.ok(await dialog.isHidden());
   await next.click();
-  assert.ok(await page.locator('.craft-image[data-renderer="card"]').isVisible());
+  assert.ok(await page.locator('.craft-image[data-renderer="skinhub"]').isVisible());
+  assert.equal(await strip.locator('img[src$=".jpg"]').count(), 0);
+  await strip.locator('[data-slug=nuclear-garden]').click();
+  assert.match(await picture.getAttribute('src'), /nuclear-garden-back-v7\.webp$/);
+  await trigger.click();
+  assert.equal(await views.count(), 2);
+  assert.equal(await dialog.locator('.render-accessory').count(), 0);
+  await page.keyboard.press('Escape');
   for (const slug of ['containment', 'moss-quartz']) {
     await strip.locator('[data-slug=' + slug + ']').click();
     const slab = page.locator('.craft-image.back[data-renderer="inspekt"] img');

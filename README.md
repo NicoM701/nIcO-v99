@@ -17,14 +17,15 @@ Personal gaming hub & config viewer for **nIcO v99**.
 ### Green Loadout
 
 `/loadout` displays a curated set of public Steam items. Each entry in
-`js/crafts.js` pairs an asset ID and inspect certificate with a two-sided image.
-Items with charms or sticker slabs use individual front and back images.
+`js/crafts.js` pairs an asset ID and inspect certificate with individual
+front and back images. The filename includes the asset revision, defaulting to 6.
 The `renderer` field selects transparent [SkinHub](https://skinhub.gg/inspect)
 WebPs or PNGs exported from the [Inspekt studio](https://inspekt.gg/tools/cs2-inspect-link-viewer).
 Use the studio for overlapping sticker slots and slabs. Check the template
 number and visible sticker count against the inspect link before exporting.
-Other items use a 1600 × 1344 JPG from [SteamInventory.gg](https://steaminventory.gg/tools/screenshot).
-The gallery frames the two sides with CSS. Open the full card by selecting
+The gallery fits both views in the same frame and blends away the neutral
+studio backdrop. Check the visible bounds of both sides for new studio
+exports. Open the full view by selecting
 the image or the expand icon. The selected side stays visible while browsing.
 “Show all” expands the thumbnail strip into a grid. The CT and T filters
 indicate which side can use each finish.
